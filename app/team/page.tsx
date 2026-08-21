@@ -6,7 +6,7 @@ import { teamData } from "./teamData";
 
 export default function TeamPage() {
   const [activeTab, setActiveTab] = useState<string>("fourthYear");
-  const [activeAlumniTab, setActiveAlumniTab] = useState<string>("alumni_2021_25");
+  const [activeAlumniTab, setActiveAlumniTab] = useState<string>("alumni_2022_26");
 
   const primaryTabs = [
     { label: "Faculty Advisors", value: "faculty" },
@@ -17,6 +17,7 @@ export default function TeamPage() {
   ];
 
   const alumniTabs = [
+    { label: "Batch Of 2022-26", value: "alumni_2022_26" },
     { label: "Batch Of 2021-25", value: "alumni_2021_25" },
     { label: "Batch Of 2020-24", value: "alumni_2020_24" },
     { label: "Batch Of 2019-23", value: "alumni_2019_23" },
@@ -95,13 +96,7 @@ export default function TeamPage() {
                 <div className="relative w-36 h-36 md:w-40 md:h-40 rounded-full overflow-hidden mb-5 border-2 border-white/10 group-hover:border-[#00FFDF]/30 transition-all duration-300">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={
-                      m.avatar.startsWith("http")
-                        ? m.avatar
-                        : m.avatar.startsWith("/images/member images")
-                        ? `https://mntcnitdgp.co.in${m.avatar}`
-                        : m.avatar
-                    }
+                    src={m.avatar}
                     alt={m.name}
                     className="w-full h-full object-cover transition-all duration-500 md:group-hover:scale-105 md:group-hover:blur-[6px]"
                   />
