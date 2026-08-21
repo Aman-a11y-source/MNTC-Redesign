@@ -119,12 +119,12 @@ export default function Home() {
       );
     });
 
-    // 3. Horizontal Scroll for Domains
+    // 3. Horizontal Scroll for Domains (Desktop only)
     const track = trackRef.current;
     const pin = pinRef.current;
     let horizontalScroll: gsap.core.Tween | null = null;
 
-    if (track && pin) {
+    if (track && pin && window.innerWidth >= 768) {
       horizontalScroll = gsap.to(track, {
         x: () => -(track.scrollWidth - window.innerWidth),
         ease: "none",
@@ -351,14 +351,17 @@ export default function Home() {
 
       <TextMarqueeBelt dir={1} dur={30} color="#00FFDF" opacity={0.06} />
 
-      {/* Section 4: Horizontal Scroll Domains Showcase */}
+      {/* Section 4: Domains Showcase (Vertical layout on Mobile, Horizontal Pinned on Desktop) */}
       <div ref={pinRef} className="relative w-full overflow-hidden bg-[#07060b] border-y border-white/5">
-        <div ref={trackRef} className="flex flex-row flex-nowrap h-screen items-center" style={{ width: "300vw" }}>
+        <div 
+          ref={trackRef} 
+          className="flex flex-col md:flex-row md:flex-nowrap h-auto md:h-screen items-center w-full md:w-[300vw] py-6 md:py-0"
+        >
           
           {/* Pillar 1 */}
-          <div className="w-screen h-full flex flex-col justify-center items-center px-6 md:px-20 text-center lg:text-left lg:flex-row gap-6 lg:gap-10 select-none relative bg-[#07060b]">
+          <div className="w-full md:w-screen h-auto md:h-full flex flex-col justify-center items-center px-6 md:px-20 text-center lg:text-left lg:flex-row gap-6 lg:gap-10 select-none relative bg-[#07060b] py-12 md:py-0 border-b md:border-b-0 border-white/5">
             <div className="absolute inset-0 opacity-5 pointer-events-none flex justify-center items-center overflow-hidden">
-              <span className="text-[40vw] font-bold text-[#00FFDF] select-none">π</span>
+              <span className="text-[35vw] md:text-[40vw] font-bold text-[#00FFDF] select-none">π</span>
             </div>
             <div className="flex-0 lg:flex-1 flex flex-col justify-center z-10 max-w-lg">
               <span className="text-[11px] font-bold tracking-widest text-[#00FFDF] uppercase mb-2 lg:mb-3">PILLAR 01</span>
@@ -373,9 +376,9 @@ export default function Home() {
           </div>
 
           {/* Pillar 2 */}
-          <div className="w-screen h-full flex flex-col justify-center items-center px-6 md:px-20 text-center lg:text-left lg:flex-row gap-6 lg:gap-10 select-none relative bg-[#060409]">
+          <div className="w-full md:w-screen h-auto md:h-full flex flex-col justify-center items-center px-6 md:px-20 text-center lg:text-left lg:flex-row gap-6 lg:gap-10 select-none relative bg-[#060409] py-12 md:py-0 border-b md:border-b-0 border-white/5">
             <div className="absolute inset-0 opacity-5 pointer-events-none flex justify-center items-center overflow-hidden">
-              <span className="text-[40vw] font-bold text-[#7C3AED] select-none">&lt;/&gt;</span>
+              <span className="text-[35vw] md:text-[40vw] font-bold text-[#7C3AED] select-none">&lt;/&gt;</span>
             </div>
             <div className="flex-0 lg:flex-1 flex flex-col justify-center z-10 max-w-lg">
               <span className="text-[11px] font-bold tracking-widest text-[#7C3AED] uppercase mb-2 lg:mb-3">PILLAR 02</span>
@@ -390,9 +393,9 @@ export default function Home() {
           </div>
 
           {/* Pillar 3 */}
-          <div className="w-screen h-full flex flex-col justify-center items-center px-6 md:px-20 text-center lg:text-left lg:flex-row gap-6 lg:gap-10 select-none relative bg-[#07060b]">
+          <div className="w-full md:w-screen h-auto md:h-full flex flex-col justify-center items-center px-6 md:px-20 text-center lg:text-left lg:flex-row gap-6 lg:gap-10 select-none relative bg-[#07060b] py-12 md:py-0">
             <div className="absolute inset-0 opacity-5 pointer-events-none flex justify-center items-center overflow-hidden">
-              <span className="text-[35vw] font-bold text-[#00FFDF] select-none">❖</span>
+              <span className="text-[30vw] md:text-[35vw] font-bold text-[#00FFDF] select-none">❖</span>
             </div>
             <div className="flex-0 lg:flex-1 flex flex-col justify-center z-10 max-w-lg">
               <span className="text-[11px] font-bold tracking-widest text-[#00FFDF] uppercase mb-2 lg:mb-3">PILLAR 03</span>
