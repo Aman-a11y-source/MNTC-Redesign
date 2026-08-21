@@ -411,10 +411,6 @@ const TargetCursor: React.FC<TargetCursorProps> = ({
     }
   }, [spinDuration, isMobile]);
 
-  if (isMobile) {
-    return null;
-  }
-
   return (
     <div ref={cursorRef} className="target-cursor-wrapper">
       <div ref={dotRef} className="target-cursor-dot" style={{ backgroundColor: cursorColor }} />

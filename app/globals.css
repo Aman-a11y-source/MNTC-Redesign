@@ -12,12 +12,15 @@
   --color-foreground: var(--foreground);
   --color-purple-500: var(--accent-purple);
   --color-teal-400: var(--accent-cyan);
+  --font-sans: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
+  --font-space-grotesk: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
+  --font-outfit: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-outfit), sans-serif;
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   overflow-x: hidden;
   margin: 0;
   padding: 0;

@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
-import { Outfit, Space_Grotesk } from "next/font/google";
+import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import TargetCursor from "./components/TargetCursor";
 import StaggeredMenu from "./components/StaggeredMenu";
 import PageTransition from "./components/PageTransition";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-});
-
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -42,7 +36,7 @@ export default function RootLayout({
   ];
 
   return (
-    <html lang="en" className={`${outfit.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en" className={`${spaceGrotesk.variable}`}>
       <body className="antialiased bg-[#08070d] text-[#f4f4f7] min-h-screen">
         <TargetCursor 
           spinDuration={3}
