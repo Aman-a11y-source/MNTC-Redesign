@@ -448,25 +448,25 @@ export default function Home() {
 
         <div className="flex flex-col gap-16 md:gap-24">
           
-          {/* Event 1: GD Workshop */}
+          {/* Event 1: Design & UI UX Workshop */}
           <div className="event-row flex flex-col lg:flex-row items-center justify-between gap-10">
             <div className="flex-1 flex justify-center items-center w-full event-img-wrap">
               <div className="relative group max-w-[360px] w-full transform hover:scale-[1.03] transition-transform duration-500 select-none">
                 <div className="absolute -inset-1.5 bg-gradient-to-r from-[#00FFDF] to-[#7C3AED] rounded-2xl blur opacity-15 group-hover:opacity-40 transition duration-1000"></div>
                 <Image 
                   width={360} 
-                  height={270} 
-                  src="/events/GD-WORKSHOP.png" 
-                  alt="Graphics Design Workshop Poster" 
+                  height={480} 
+                  src="/events/DESIGN-UIUX-WORKSHOP.jpeg" 
+                  alt="Design and UI UX Workshop Poster" 
                   className="w-full h-auto object-contain rounded-2xl shadow-xl shadow-cyan-500/5 border border-white/5 relative z-10" 
                 />
               </div>
             </div>
             <div className="flex-1 z-10 event-txt-wrap">
               <span className="text-[11px] font-bold tracking-widest text-[#00FFDF] uppercase bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">Workshop</span>
-              <h3 className="text-lg md:text-2xl lg:text-3xl font-extrabold font-space-grotesk text-white mt-3 mb-4 uppercase">Graphics Design Workshop</h3>
+              <h3 className="text-lg md:text-2xl lg:text-3xl font-extrabold font-space-grotesk text-white mt-3 mb-4 uppercase">Design and UI UX Workshop</h3>
               <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed mb-6">
-                Ever been fascinated by website designs or by the incredible posters Marvel and Netflix keep churning out? Design rules the world. You don't need to learn drawing and sketching in order to create extraordinary designs in today's world. We, at Maths N Tech Club, as always, are back with our very own Graphics Design Workshop to save you all the effort. On completion of the workshop, you will be well acquainted with the basics and practical implementation of the ideas of graphic design.
+                Ever been fascinated by website designs or by the incredible posters Marvel and Netflix keep churning out? Design rules the world. You don't need to learn drawing and sketching in order to create extraordinary designs in today's world. We, at Maths N Tech Club, as always, are back with our very own Design and UI UX Workshop to save you all the effort. On completion of the workshop, you will be well acquainted with the basics and practical implementation of visual design and UI/UX.
               </p>
               <a 
                 href="/events" 
@@ -483,8 +483,8 @@ export default function Home() {
               <div className="relative group max-w-[360px] w-full transform hover:scale-[1.03] transition-transform duration-500 select-none">
                 <Image 
                   width={360} 
-                  height={270} 
-                  src="/events/COS.png" 
+                  height={480} 
+                  src="/events/COS.jpeg" 
                   alt="COS Event Poster" 
                   className="w-full h-auto object-contain rounded-2xl shadow-xl shadow-purple-500/5 border border-white/5" 
                 />
@@ -511,8 +511,8 @@ export default function Home() {
               <div className="relative group max-w-[360px] w-full transform hover:scale-[1.03] transition-transform duration-500 select-none">
                 <Image 
                   width={360} 
-                  height={270} 
-                  src="/events/TT.png" 
+                  height={480} 
+                  src="/events/TT.jpeg" 
                   alt="TT Event Poster" 
                   className="w-full h-auto object-contain rounded-2xl shadow-xl shadow-cyan-500/5 border border-white/5" 
                 />
