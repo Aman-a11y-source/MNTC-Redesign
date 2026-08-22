@@ -217,11 +217,11 @@ export const teamData: Record<string, TeamCategory> = {
       },
       {
         id: 8,
-        name: "Riddhi Gautam",
-        avatar: "/images/member images/year 2/riddhi.jpg",
-        position: "Graphic Designer",
-        instagram: "https://www.instagram.com/_riddhi_gautam?igsh=MTRrdjdyMDJ0b253dg==",
-        linkedin: "https://www.linkedin.com/in/riddhi-gautam-bba997316?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
+        name: "Kunal Kori",
+        avatar: "/images/member images/year 2/kunal.jpeg",
+        position: "Event management",
+        instagram: "https://www.instagram.com/_ku_nal_k_?igsi=MmFtbW9zcTFkcWo1",
+        linkedin: "https://www.linkedin.com/in/kunal-kori-5a2944366?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
       },
       {
         id: 9,
@@ -233,11 +233,10 @@ export const teamData: Record<string, TeamCategory> = {
       },
       {
         id: 10,
-        name: "Aayush Rinwa",
-        avatar: "/images/member images/year 2/aayush.jpg",
-        position: "Event & Ideation",
-        instagram: "https://www.instagram.com/mr_aayush_offical_?igsh=MTB6b3R4NnRjaTZyNg==",
-        linkedin: "https://www.linkedin.com/in/aayush-rinwa-a46b5832b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
+        name: "Arush Mishra",
+        avatar: "/images/member images/year 2/arush.jpeg",
+        position: "Event & Content writing",
+        instagram: "https://www.instagram.com/arush_mishra045?igsi=MXVpb3NlajlnbXoxNw==",
       },
       {
         id: 11,
