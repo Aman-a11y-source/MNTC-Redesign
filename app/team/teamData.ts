@@ -56,7 +56,7 @@ export const teamData: Record<string, TeamCategory> = {
       {
         id: 3,
         name: "Junaid Alam",
-        avatar: "/images/member images/year 1/Junaid_alam.jpg.",
+        avatar: "/images/member images/year 1/Junaid_alam.jpg",
         position: "Content Writing",
         instagram: "https://www.instagram.com/junaid_khan.05?igsh=MXFsNzR3cndnMWticQ==",
         linkedin: "https://www.linkedin.com/in/mohammad-junaid-alam-15aa36306?utm_source=share_via&utm_content=profile&utm_medium=member_android",
@@ -120,7 +120,7 @@ export const teamData: Record<string, TeamCategory> = {
       {
         id: 11,
         name: "Akshat Kumar Jha",
-        avatar: "/images/member images/year 1/Akshat.jpeg",
+        avatar: "/images/member images/year 1/Akshat.jpg",
         position: "Graphic Designer",
         instagram: "https://www.instagram.com/akshat.kj?igsh=eDJ3bDBreG12ODg3",
         linkedin: "https://www.linkedin.com/in/akshat-kumar-jha-709268385?utm_source=share_via&utm_content=profile&utm_medium=member_android",
@@ -186,7 +186,7 @@ export const teamData: Record<string, TeamCategory> = {
       {
         id: 4,
         name: "Nivesh Gupta",
-        avatar: "/images/member images/year 2/nivesh.jpg",
+        avatar: "/images/member images/year 2/nivesh.jpeg",
         position: "Graphic Designer",
         instagram: "https://www.instagram.com/nivesh_.4?utm_source=qr&igsh=MTc0ajVyZG16cHB6cg==",
         linkedin: "https://www.linkedin.com/in/nivesh-gupta-646119323?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
@@ -297,7 +297,7 @@ export const teamData: Record<string, TeamCategory> = {
       {
         id: 18,
         name: "Abrar Ahammad Khan",
-        avatar: "/images/member images/year 2/Abrar.jpeg",
+        avatar: "/images/member images/year 2/Abrar.jpg",
         position: "Graphic Designer",
         instagram: "https://www.instagram.com/abrar_aha.mmad?igsh=MWE5MTc0MjE2cmZpMg%3D%3D&utm_source=qr",
         linkedin: "www.linkedin.com/in/abrar-ahammad-khan",
@@ -334,7 +334,7 @@ export const teamData: Record<string, TeamCategory> = {
       {
         id: 2,
         name: "Jeet Sarkar",
-        avatar: "/images/member images/year 3/jit.jpg",
+        avatar: "/images/member images/year 3/jit.jpeg",
         position: "General Secretary",
         instagram: "https://www.instagram.com/__jee_t/?hl=en",
         linkedin: "https://www.linkedin.com/in/jit-sarkar-b26875292/",

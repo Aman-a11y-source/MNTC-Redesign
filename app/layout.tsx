@@ -5,6 +5,8 @@ import TargetCursor from "./components/TargetCursor";
 import StaggeredMenu from "./components/StaggeredMenu";
 import PageTransition from "./components/PageTransition";
 
+import Footer from "./components/Footer";
+
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
@@ -37,7 +39,7 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={`${spaceGrotesk.variable}`}>
-      <body className="antialiased bg-[#08070d] text-[#f4f4f7] min-h-screen">
+      <body className="antialiased bg-[#08070d] text-[#f4f4f7] min-h-screen flex flex-col justify-between">
         <TargetCursor 
           spinDuration={3}
           hideDefaultCursor={true}
@@ -62,9 +64,11 @@ export default function RootLayout({
 
         <PageTransition />
 
-        <main className="pt-20">
+        <main className="pt-20 flex-grow">
           {children}
         </main>
+
+        <Footer />
       </body>
     </html>
   );
