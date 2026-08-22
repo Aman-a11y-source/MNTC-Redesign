@@ -317,6 +317,20 @@ export const teamData: Record<string, TeamCategory> = {
         instagram: "https://www.instagram.com/yash.chowrasia/",
         linkedin: "https://www.linkedin.com/in/yash-chowrasia-5b2021341/",
       },
+      {
+        id: 21,
+        name: "Niraj Singh",
+        avatar: "/images/member images/year 2/niraj.jpeg",
+        position: "Event Management",
+        instagram: "https://www.instagram.com/niraj_singh7869/?hl=en"
+      },
+      {
+        id: 22,
+        name: "Vinay Rajbhar",
+        avatar: "/images/member images/year 2/vinay.jpeg",
+        position: "Event Management",
+        instagram: "https://www.instagram.com/uniquevinay2211/?hl=en"
+      }
     ]
   },
   fourthYear: {
