@@ -4,18 +4,18 @@ import DomeGallery from "../components/DomeGallery";
 import ScrollReveal from "../components/ScrollReveal";
 
 export default function AboutPage() {
-  // Scan the memories folder at render/build time
-  const memoriesDir = path.join(process.cwd(), "public", "images", "memories");
+  // Scan the about-dome folder at render/build time
+  const memoriesDir = path.join(process.cwd(), "public", "images", "about-dome");
   let images: string[] = [];
   try {
     if (fs.existsSync(memoriesDir)) {
       const files = fs.readdirSync(memoriesDir);
       images = files
         .filter((file) => /\.(jpg|jpeg|png|gif|webp)$/i.test(file))
-        .map((file) => `/images/memories/${file}`);
+        .map((file) => `/images/about-dome/${file}`);
     }
   } catch (e) {
-    console.error("Failed to read memories directory:", e);
+    console.error("Failed to read about-dome directory:", e);
   }
 
   // Fallback to our known 6 memories if directory is empty or inaccessible

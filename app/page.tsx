@@ -29,27 +29,53 @@ export default function Home() {
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
-  const [galleryItems, setGalleryItems] = useState(() =>
-    Array.from({ length: 32 }, (_, i) => ({
-      image: `/images/memories/memory${(i % 6) + 1}.jpeg`,
-      title: `Memory ${i + 1}`,
-    }))
-  );
+  const [galleryItems, setGalleryItems] = useState(() => {
+    const photos = [
+      "/images/landing-gallery/farewell_1.jpg",
+      "/images/landing-gallery/farewell_2.jpg",
+      "/images/landing-gallery/farewell_3.jpg",
+      "/images/landing-gallery/farewell_4.jpg",
+      "/images/landing-gallery/farewell_5.jpg",
+      "/images/landing-gallery/event_1.jpg",
+      "/images/landing-gallery/event_2.jpg",
+      "/images/landing-gallery/event_3.jpg",
+      "/images/landing-gallery/event_4.jpg",
+      "/images/landing-gallery/event_5.jpg",
+      "/images/landing-gallery/event_6.jpg",
+      "/images/landing-gallery/event_7.jpg",
+      "/images/landing-gallery/event_8.jpg",
+      "/images/landing-gallery/event_9.jpg",
+      "/images/landing-gallery/event_10.jpg",
+    ];
+    return Array.from({ length: 24 }, (_, i) => ({
+      image: photos[i % photos.length],
+      title: "",
+    }));
+  });
 
   useEffect(() => {
-    const memories = [
-      "/images/memories/memory1.jpeg",
-      "/images/memories/memory2.jpeg",
-      "/images/memories/memory3.jpeg",
-      "/images/memories/memory4.jpeg",
-      "/images/memories/memory5.jpeg",
-      "/images/memories/memory6.jpeg",
+    const photos = [
+      "/images/landing-gallery/farewell_1.jpg",
+      "/images/landing-gallery/farewell_2.jpg",
+      "/images/landing-gallery/farewell_3.jpg",
+      "/images/landing-gallery/farewell_4.jpg",
+      "/images/landing-gallery/farewell_5.jpg",
+      "/images/landing-gallery/event_1.jpg",
+      "/images/landing-gallery/event_2.jpg",
+      "/images/landing-gallery/event_3.jpg",
+      "/images/landing-gallery/event_4.jpg",
+      "/images/landing-gallery/event_5.jpg",
+      "/images/landing-gallery/event_6.jpg",
+      "/images/landing-gallery/event_7.jpg",
+      "/images/landing-gallery/event_8.jpg",
+      "/images/landing-gallery/event_9.jpg",
+      "/images/landing-gallery/event_10.jpg",
     ];
-    const shuffled = [...memories].sort(() => Math.random() - 0.5);
+    const shuffled = [...photos].sort(() => Math.random() - 0.5);
     setGalleryItems(
-      Array.from({ length: 32 }, (_, i) => ({
+      Array.from({ length: 24 }, (_, i) => ({
         image: shuffled[i % shuffled.length],
-        title: `Memory ${i + 1}`,
+        title: "",
       }))
     );
   }, []);
@@ -139,7 +165,7 @@ export default function Home() {
       });
     }
 
-    // 4. Parallax scroll triggers for Alternating Major Events
+    // 4. Alternating Row Entrance Animations for Section 5 (Events)
     const eventsCtx = gsap.context(() => {
       const rows = gsap.utils.toArray(".event-row");
       rows.forEach((row: any) => {
@@ -199,15 +225,12 @@ export default function Home() {
 
       {/* Hero Section */}
       <div className="relative w-full overflow-hidden bg-transparent" style={{ minHeight: 'calc(100vh - 80px)' }}>
-        <section className="relative flex flex-col lg:flex-row items-center justify-between min-h-[calc(100vh-80px)] px-6 lg:px-12 py-8 max-w-7xl mx-auto z-10 select-none gap-8 lg:gap-14">
+        <section className="relative flex flex-col lg:flex-row items-center justify-between min-h-[calc(100vh-80px)] px-6 lg:px-12 py-8 max-w-7xl mx-auto z-10 select-none gap-6 lg:gap-14">
           
           <div className="flex-1 flex flex-col items-center lg:items-start text-center lg:text-left justify-center w-full z-10">
-            <h1 className="font-space-grotesk tracking-tight leading-[0.95] font-black text-white text-3xl sm:text-5xl lg:text-7xl xl:text-8xl uppercase select-none">
-              <div>Maths</div>
-              <div>
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00FFDF] to-[#00aa9a] neon-glow-cyan">N</span>
-                {' '}Tech
-              </div>
+            <h1 className="font-space-grotesk tracking-tight leading-[0.92] font-black text-white text-5xl sm:text-7xl lg:text-8xl xl:text-9xl uppercase select-none">
+              <div className="text-[#00FFDF] neon-glow-cyan">Maths</div>
+              <div>N Tech</div>
               <div>Club</div>
             </h1>
             
@@ -225,11 +248,11 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="flex-1 flex justify-center items-center w-full z-10">
-            <div className="relative max-w-[240px] sm:max-w-[300px] lg:max-w-[420px] w-full flex justify-center transform hover:scale-[1.03] transition-transform duration-500 aspect-[721/751]">
+          <div className="flex-1 flex justify-center items-center w-full z-10 mt-4 lg:mt-0">
+            <div className="relative max-w-[320px] sm:max-w-[380px] lg:max-w-[460px] w-full flex justify-center transform hover:scale-[1.03] transition-transform duration-500 aspect-[721/751]">
               <Image 
-                width={400} 
-                height={420} 
+                width={460} 
+                height={480} 
                 src="/images/maths.svg" 
                 alt="Maths N Tech Club Illustration" 
                 className="w-full h-auto object-contain" 
