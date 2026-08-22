@@ -86,7 +86,7 @@ export const eventsList: EventItem[] = [
     id: "budget-battle",
     category: "AAROHAN EVENTS",
     title: "Budget Battle",
-    date: "Aarohan 2025",
+    date: "Oct 19, 2025",
     description: "Money isn’t just numbers — it’s power, strategy, and survival. Team Aavishkar presents Budget Battle, the ultimate test of wit and decision-making.\n\nEvery choice you make — spend, save, invest — shapes your path. One smart move can skyrocket you to victory, one misstep can pull you down. Only those who plan wisely, adapt quickly, and think ahead will rise to the top.\n\nStep in — dare to take control, outsmart every challenge, and prove you have what it takes to conquer Budget Battle. The game is waiting… are you ready to dominate?",
     image: "/events/BUDGET-BATTLE.jpeg",
   },
