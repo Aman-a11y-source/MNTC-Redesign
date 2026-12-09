@@ -39,9 +39,9 @@ export default function EventDetailPage() {
         {/* Back Link */}
         <Link
           href="/events"
-          className="inline-flex items-center gap-2 text-sm font-bold tracking-wider text-gray-400 hover:text-[#00FFDF] transition-colors duration-300 mb-8 cursor-target group"
+          className="inline-flex items-center gap-2 text-lg sm:text-xl font-bold tracking-wider text-gray-400 hover:text-[#00FFDF] transition-colors duration-300 mb-8 cursor-target group"
         >
-          <span className="text-xl transition-transform group-hover:-translate-x-1">&larr;</span>
+          <span className="text-2xl transition-transform group-hover:-translate-x-1">&larr;</span>
           <span>Back to Events</span>
         </Link>
 
@@ -76,18 +76,18 @@ export default function EventDetailPage() {
             
             {/* Category Tag */}
             <div className="mb-4">
-              <span className="text-xs font-bold tracking-widest text-[#00FFDF] uppercase bg-cyan-500/10 px-3.5 py-1.5 rounded-md border border-cyan-500/30">
+              <span className="text-sm sm:text-base font-bold tracking-widest text-[#00FFDF] uppercase bg-cyan-500/10 px-4 py-1.5 rounded-md border border-cyan-500/30">
                 {event.category}
               </span>
             </div>
 
             {/* Date */}
-            <p className="text-base sm:text-lg font-bold font-space-grotesk tracking-wide text-[#00FFDF] mb-6">
+            <p className="text-xl sm:text-2xl font-bold font-space-grotesk tracking-wide text-[#00FFDF] mb-6">
               {event.date}
             </p>
 
             {/* Full Description */}
-            <div className="text-gray-300 text-sm sm:text-base leading-relaxed whitespace-pre-line space-y-4 mb-8">
+            <div className="text-gray-300 text-xl sm:text-2xl lg:text-[28px] leading-relaxed whitespace-pre-line space-y-4 mb-8">
               {event.description}
             </div>
 
@@ -95,7 +95,7 @@ export default function EventDetailPage() {
             <div className="pt-2">
               <Link
                 href="/events"
-                className="inline-flex items-center justify-center px-8 py-3 rounded-full text-xs font-extrabold tracking-widest text-black bg-[#00FFDF] hover:bg-[#00ddc3] shadow-[0_0_20px_rgba(0,255,223,0.4)] transition-all duration-300 hover:scale-105 cursor-target uppercase"
+                className="inline-flex items-center justify-center px-8 py-3.5 rounded-full text-base sm:text-lg font-extrabold tracking-widest text-black bg-[#00FFDF] hover:bg-[#00ddc3] shadow-[0_0_20px_rgba(0,255,223,0.4)] transition-all duration-300 hover:scale-105 cursor-target uppercase"
               >
                 Explore More Events &rarr;
               </Link>

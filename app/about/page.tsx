@@ -67,15 +67,15 @@ export default function AboutPage() {
           <div className="absolute -top-24 -right-24 w-72 h-72 bg-[#7C3AED] rounded-full filter blur-[100px] opacity-10 pointer-events-none" />
           <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-[#00FFDF] rounded-full filter blur-[100px] opacity-10 pointer-events-none" />
 
-          <ScrollReveal baseOpacity={0.05} baseRotation={0} blurStrength={4} textClassName="text-xs sm:text-sm md:text-lg lg:text-xl xl:text-2xl leading-relaxed text-gray-200 font-space-grotesk tracking-tight font-medium">
+          <ScrollReveal baseOpacity={0.05} baseRotation={0} blurStrength={4} textClassName="text-xl sm:text-2xl md:text-3xl lg:text-4xl leading-relaxed text-gray-200 font-space-grotesk tracking-tight font-medium">
             We, Maths N Tech Club are the official knowledge club of National Institute of Technology, Durgapur. Back in 2004, when the Regional Engineering College Durgapur got the status of an Institute of National Importance and was renamed as the National Institute of Technology Durgapur, Maths N Tech Club was formed.
           </ScrollReveal>
           
-          <ScrollReveal baseOpacity={0.05} baseRotation={0} blurStrength={4} textClassName="text-xs sm:text-sm md:text-lg lg:text-xl xl:text-2xl leading-relaxed text-gray-200 font-space-grotesk tracking-tight font-medium">
+          <ScrollReveal baseOpacity={0.05} baseRotation={0} blurStrength={4} textClassName="text-xl sm:text-2xl md:text-3xl lg:text-4xl leading-relaxed text-gray-200 font-space-grotesk tracking-tight font-medium">
             Our club was set up with the aim of creating a platform that helps in stimulating passion for mathematics and interest in the technology of today’s world. At Maths N Tech Club, we understand the importance of analytical reasoning and rational thinking. Hence, we organise a plethora of events throughout the year that aims at reinvigorating the seemingly dormant passion for mathematics and the thirst for knowledge about today’s technology.
           </ScrollReveal>
 
-          <ScrollReveal baseOpacity={0.05} baseRotation={0} blurStrength={4} textClassName="text-xs sm:text-sm md:text-lg lg:text-xl xl:text-2xl leading-relaxed text-gray-200 font-space-grotesk tracking-tight font-medium">
+          <ScrollReveal baseOpacity={0.05} baseRotation={0} blurStrength={4} textClassName="text-xl sm:text-2xl md:text-3xl lg:text-4xl leading-relaxed text-gray-200 font-space-grotesk tracking-tight font-medium">
             It is our continuous goal to try our best to deliver knowledge about recent technical enhancements through the various workshops that we conduct around the year. Our attempts also aim to kindle analytical reasoning and logical aptitude in the brain though various fun events and experiences.
           </ScrollReveal>
         </div>

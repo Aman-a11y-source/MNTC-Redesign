@@ -85,12 +85,12 @@ export default function Events() {
 
   const EventCard = ({ item }: { item: EventItem }) => (
     <div
-      className={`glass-panel p-4 sm:p-5 flex flex-row items-center gap-4 transition-all duration-300 hover:-translate-y-1 border w-full h-full min-h-[160px] rounded-2xl ${getGlowClass(
+      className={`glass-panel p-4 sm:p-6 flex flex-row items-center gap-4 sm:gap-5 transition-all duration-300 hover:-translate-y-1 border w-full h-full min-h-[200px] sm:min-h-[230px] rounded-2xl ${getGlowClass(
         item.category
       )}`}
     >
       {item.image && (
-        <div className="relative w-24 sm:w-32 h-24 sm:h-32 flex-shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black/40">
+        <div className="relative w-28 sm:w-36 h-28 sm:h-36 flex-shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black/40">
           <Image
             fill
             src={item.image}
@@ -104,27 +104,27 @@ export default function Events() {
       <div className="flex-1 flex flex-col justify-between h-full min-w-0">
         <div>
           <div className="mb-1.5 flex items-center">
-            <span className={`text-[9px] font-extrabold tracking-widest uppercase px-2 py-0.5 rounded-md border ${getTagColor(item.category)}`}>
+            <span className={`text-xs sm:text-sm font-extrabold tracking-widest uppercase px-2.5 py-0.5 rounded-md border ${getTagColor(item.category)}`}>
               {item.category}
             </span>
           </div>
 
-          <h3 className="text-sm sm:text-lg font-bold font-space-grotesk tracking-tight text-white line-clamp-1">
+          <h3 className="text-lg sm:text-2xl font-bold font-space-grotesk tracking-tight text-white line-clamp-1">
             {item.title}
           </h3>
 
-          <p className="text-[10px] sm:text-xs font-semibold tracking-wider font-space-grotesk text-[#00FFDF] mb-1.5">
+          <p className="text-sm sm:text-base font-semibold tracking-wider font-space-grotesk text-[#00FFDF] mb-1.5">
             {item.date}
           </p>
 
-          <p className="text-gray-300 text-xs leading-snug line-clamp-2 mb-2">
+          <p className="text-gray-300 text-base sm:text-xl leading-snug line-clamp-2 mb-2">
             {item.description}
           </p>
         </div>
 
         <Link
           href={`/events/${item.id}`}
-          className="inline-flex items-center text-xs font-bold tracking-wider text-[#00FFDF] hover:underline cursor-pointer gap-1 group mt-auto"
+          className="inline-flex items-center text-base sm:text-lg font-bold tracking-wider text-[#00FFDF] hover:underline cursor-pointer gap-1 group mt-auto"
         >
           Learn More 
           <span className="transition-transform group-hover:translate-x-1">&gt;</span>

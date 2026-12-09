@@ -38,7 +38,7 @@ export default function AnveshanPage() {
             {/* Section 1: Intro Title */}
             <div className="flex flex-col items-center lg:items-start text-center lg:text-left min-h-0 lg:min-h-[40vh] justify-center py-4 lg:py-0">
               <div className="mb-3 lg:mb-4">
-                <span className="text-xs font-bold tracking-widest text-[#7C3AED] uppercase bg-[#7C3AED]/10 px-3 py-1.5 rounded-full border border-[#7C3AED]/20">
+                <span className="text-sm sm:text-base font-bold tracking-widest text-[#7C3AED] uppercase bg-[#7C3AED]/10 px-3.5 py-1.5 rounded-full border border-[#7C3AED]/20">
                   Official Release
                 </span>
               </div>
@@ -55,7 +55,7 @@ export default function AnveshanPage() {
               <ScrollReveal baseOpacity={0.05} baseRotation={2} blurStrength={6} textClassName="text-xl sm:text-3xl md:text-4xl font-extrabold font-space-grotesk text-white mb-4 lg:mb-6 uppercase tracking-tight">
                 A Reprieve from the Monotonous
               </ScrollReveal>
-              <ScrollReveal baseOpacity={0.1} baseRotation={0} blurStrength={4} textClassName="text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl md:max-w-2xl font-sans">
+              <ScrollReveal baseOpacity={0.1} baseRotation={0} blurStrength={4} textClassName="text-gray-300 text-xl sm:text-2xl md:text-3xl leading-relaxed max-w-xl md:max-w-2xl font-sans font-normal">
                 We are stoked to present to you the newest edition of Anveshan - the official tech magazine of Maths N Tech Club, NIT Durgapur. Feeling tired of assignments and regular 9-6 classes?
               </ScrollReveal>
             </div>
@@ -65,7 +65,7 @@ export default function AnveshanPage() {
               <ScrollReveal baseOpacity={0.05} baseRotation={-2} blurStrength={6} textClassName="text-xl sm:text-3xl md:text-4xl font-extrabold font-space-grotesk text-white mb-4 lg:mb-6 uppercase tracking-tight">
                 Fusing Maths & Technology
               </ScrollReveal>
-              <ScrollReveal baseOpacity={0.1} baseRotation={0} blurStrength={4} textClassName="text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl md:max-w-2xl font-sans">
+              <ScrollReveal baseOpacity={0.1} baseRotation={0} blurStrength={4} textClassName="text-gray-300 text-xl sm:text-2xl md:text-3xl leading-relaxed max-w-xl md:max-w-2xl font-sans font-normal">
                 Replete with technical articles that are sure to blow up your mind, innovations of your contemporaries that would make you feel proud, and puzzles that would require your analytical skills at their peak to solve them, Anveshan is definitely the ideal magazine to provide a reprieve to you.
               </ScrollReveal>
             </div>
@@ -75,7 +75,7 @@ export default function AnveshanPage() {
               <ScrollReveal baseOpacity={0.05} baseRotation={1} blurStrength={6} textClassName="text-xl sm:text-3xl md:text-4xl font-extrabold font-space-grotesk text-white mb-4 lg:mb-6 uppercase tracking-tight">
                 Get Your Copy Now
               </ScrollReveal>
-              <ScrollReveal baseOpacity={0.1} baseRotation={0} blurStrength={4} textClassName="text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl md:max-w-2xl mb-8 lg:mb-10 font-sans">
+              <ScrollReveal baseOpacity={0.1} baseRotation={0} blurStrength={4} textClassName="text-gray-300 text-xl sm:text-2xl md:text-3xl leading-relaxed max-w-xl md:max-w-2xl mb-8 lg:mb-10 font-sans font-normal">
                 Dive deep into coding patterns, mathematical concepts, visual designs, and alumni stories. Click below to start downloading Anveshan Vol. 8 immediately.
               </ScrollReveal>
               
@@ -84,7 +84,7 @@ export default function AnveshanPage() {
                 download="Anveshan_2025.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-8 py-3.5 rounded-full text-white text-sm sm:text-base md:text-lg font-bold shadow-2xl transition-all duration-300 transform hover:scale-105 cursor-target neon-border-cyan bg-cyan-500/5 hover:bg-[#00FFDF] hover:text-[#08070d] hover:shadow-[0_0_30px_rgba(0,255,223,0.4)]"
+                className="px-8 py-3.5 rounded-full text-white text-lg sm:text-xl md:text-2xl font-bold shadow-2xl transition-all duration-300 transform hover:scale-105 cursor-target neon-border-cyan bg-cyan-500/5 hover:bg-[#00FFDF] hover:text-[#08070d] hover:shadow-[0_0_30px_rgba(0,255,223,0.4)]"
               >
                 Download it now!
               </a>

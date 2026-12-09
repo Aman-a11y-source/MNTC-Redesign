@@ -8,7 +8,7 @@ export default function Footer() {
         
         {/* Column 1: Our Social Links */}
         <div className="flex flex-col items-center md:items-start text-center md:text-left">
-          <h3 className="text-xl font-bold font-space-grotesk tracking-tight text-white mb-6 uppercase">
+          <h3 className="text-xl sm:text-2xl font-bold font-space-grotesk tracking-tight text-white mb-6 uppercase">
             Our Social Links
           </h3>
           <div className="flex flex-col gap-4">
@@ -16,7 +16,7 @@ export default function Footer() {
               href="https://www.facebook.com/mathsntechclub/"
               target="_blank"
               rel="noreferrer noopener"
-              className="flex items-center gap-3 text-sm text-gray-300 hover:text-[#00FFDF] transition-colors duration-300 cursor-target group"
+              className="flex items-center gap-3 text-lg sm:text-xl text-gray-300 hover:text-[#00FFDF] transition-colors duration-300 cursor-target group"
             >
               <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-[#00FFDF]/50 group-hover:bg-[#00FFDF]/10 transition-all duration-300">
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -30,7 +30,7 @@ export default function Footer() {
               href="https://www.instagram.com/mntc.nitd/"
               target="_blank"
               rel="noreferrer noopener"
-              className="flex items-center gap-3 text-sm text-gray-300 hover:text-[#00FFDF] transition-colors duration-300 cursor-target group"
+              className="flex items-center gap-3 text-lg sm:text-xl text-gray-300 hover:text-[#00FFDF] transition-colors duration-300 cursor-target group"
             >
               <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-[#00FFDF]/50 group-hover:bg-[#00FFDF]/10 transition-all duration-300">
                 <svg className="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
@@ -46,7 +46,7 @@ export default function Footer() {
               href="https://www.linkedin.com/company/maths-n-tech-club-nit-durgapur/"
               target="_blank"
               rel="noreferrer noopener"
-              className="flex items-center gap-3 text-sm text-gray-300 hover:text-[#00FFDF] transition-colors duration-300 cursor-target group"
+              className="flex items-center gap-3 text-lg sm:text-xl text-gray-300 hover:text-[#00FFDF] transition-colors duration-300 cursor-target group"
             >
               <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-[#00FFDF]/50 group-hover:bg-[#00FFDF]/10 transition-all duration-300">
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -60,13 +60,13 @@ export default function Footer() {
 
         {/* Column 2: Contact Us On */}
         <div className="flex flex-col items-center md:items-start text-center md:text-left">
-          <h3 className="text-xl font-bold font-space-grotesk tracking-tight text-white mb-6 uppercase">
+          <h3 className="text-xl sm:text-2xl font-bold font-space-grotesk tracking-tight text-white mb-6 uppercase">
             Contact Us On
           </h3>
           <div className="flex flex-col gap-4">
             <a
               href="tel:+919555459764"
-              className="flex items-center gap-3 text-sm text-gray-300 hover:text-[#00FFDF] transition-colors duration-300 cursor-target group"
+              className="flex items-center gap-3 text-base md:text-lg lg:text-xl text-gray-300 hover:text-[#00FFDF] transition-colors duration-300 cursor-target group"
             >
               <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-[#00FFDF]/50 group-hover:bg-[#00FFDF]/10 transition-all duration-300">
                 <svg className="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
@@ -78,7 +78,7 @@ export default function Footer() {
 
             <a
               href="tel:+917365006122"
-              className="flex items-center gap-3 text-sm text-gray-300 hover:text-[#00FFDF] transition-colors duration-300 cursor-target group"
+              className="flex items-center gap-3 text-base md:text-lg lg:text-xl text-gray-300 hover:text-[#00FFDF] transition-colors duration-300 cursor-target group"
             >
               <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-[#00FFDF]/50 group-hover:bg-[#00FFDF]/10 transition-all duration-300">
                 <svg className="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
@@ -90,7 +90,7 @@ export default function Footer() {
 
             <a
               href="mailto:mntcnitd@gmail.com"
-              className="flex items-center gap-3 text-sm text-gray-300 hover:text-[#00FFDF] transition-colors duration-300 cursor-target group"
+              className="flex items-center gap-3 text-base md:text-lg lg:text-xl text-gray-300 hover:text-[#00FFDF] transition-colors duration-300 cursor-target group"
             >
               <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-[#00FFDF]/50 group-hover:bg-[#00FFDF]/10 transition-all duration-300">
                 <svg className="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
@@ -105,25 +105,25 @@ export default function Footer() {
 
         {/* Column 3: Visit Our Other Pages */}
         <div className="flex flex-col items-center md:items-start text-center md:text-left">
-          <h3 className="text-xl font-bold font-space-grotesk tracking-tight text-white mb-6 uppercase">
+          <h3 className="text-xl sm:text-2xl font-bold font-space-grotesk tracking-tight text-white mb-6 uppercase">
             Visit Our Other Pages
           </h3>
           <div className="flex flex-col gap-3">
             <Link
               href="/events"
-              className="text-sm text-gray-300 hover:text-[#00FFDF] transition-colors duration-300 cursor-target font-medium tracking-wide"
+              className="text-lg sm:text-xl text-gray-300 hover:text-[#00FFDF] transition-colors duration-300 cursor-target font-medium tracking-wide"
             >
               Events
             </Link>
             <Link
               href="/team"
-              className="text-sm text-gray-300 hover:text-[#00FFDF] transition-colors duration-300 cursor-target font-medium tracking-wide"
+              className="text-lg sm:text-xl text-gray-300 hover:text-[#00FFDF] transition-colors duration-300 cursor-target font-medium tracking-wide"
             >
               Our Team
             </Link>
             <Link
               href="/about"
-              className="text-sm text-gray-300 hover:text-[#00FFDF] transition-colors duration-300 cursor-target font-medium tracking-wide"
+              className="text-lg sm:text-xl text-gray-300 hover:text-[#00FFDF] transition-colors duration-300 cursor-target font-medium tracking-wide"
             >
               About Us
             </Link>
@@ -136,7 +136,7 @@ export default function Footer() {
       <div className="w-full h-px bg-gradient-to-r from-transparent via-white/15 to-transparent mb-6 max-w-7xl mx-auto"></div>
 
       {/* Copyright Notice */}
-      <div className="text-center text-xs text-gray-400 font-medium tracking-wider font-space-grotesk">
+      <div className="text-center text-base sm:text-lg text-gray-400 font-medium tracking-wider font-space-grotesk">
         &copy; All rights reserved by MNTC
       </div>
     </footer>

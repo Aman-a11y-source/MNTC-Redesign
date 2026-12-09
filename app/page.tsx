@@ -235,7 +235,7 @@ export default function Home() {
             </h1>
             
             {/* React Bits TextType typewriter integration */}
-            <div className="mt-5 font-mono tracking-widest text-[#00FFDF] uppercase flex items-center justify-center lg:justify-start gap-1 text-xs sm:text-sm lg:text-base font-bold min-h-[28px]">
+            <div className="mt-5 font-mono tracking-widest text-[#00FFDF] uppercase flex items-center justify-center lg:justify-start gap-1 text-2xl sm:text-3xl lg:text-4xl font-bold min-h-[36px]">
               <TextType 
                 text={["BEYOND INFINITY", "MATHS N TECH CLUB"]}
                 typingSpeed={60}
@@ -282,20 +282,20 @@ export default function Home() {
 
           <div className="flex-1 z-10 sec2-text">
             <div className="mb-4">
-              <span className="text-[11px] font-bold tracking-widest text-[#00FFDF] uppercase bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">About The Club</span>
+              <span className="text-lg sm:text-xl font-bold tracking-widest text-[#00FFDF] uppercase bg-cyan-500/10 px-4 py-1.5 rounded-full border border-cyan-500/20">About The Club</span>
             </div>
             
-            <ScrollReveal baseOpacity={0.05} baseRotation={2} blurStrength={6} textClassName="text-xl sm:text-2xl lg:text-4xl font-extrabold mb-5 tracking-tight font-space-grotesk text-white">
+            <ScrollReveal baseOpacity={0.05} baseRotation={2} blurStrength={6} textClassName="text-2xl sm:text-3xl lg:text-5xl font-extrabold mb-5 tracking-tight font-space-grotesk text-white">
               Who are We?
             </ScrollReveal>
 
-            <ScrollReveal baseOpacity={0.1} baseRotation={0} blurStrength={4} textClassName="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed mb-6 max-w-xl">
+            <ScrollReveal baseOpacity={0.1} baseRotation={0} blurStrength={4} textClassName="text-gray-300 text-2xl sm:text-[28px] md:text-[32px] leading-relaxed mb-6 max-w-2xl font-normal">
               We are the official knowledge club of National Institute of Technology, Durgapur. Established in 2004, the aim of our club is to create a platform that encourages one to stimulate their love and passion for mathematics in this world of technology. It is our goal to fabricate the perfect balance of Maths and Technology by hosting various events, webinars and workshops that inspire one to explore new fields and innovations.
             </ScrollReveal>
 
             <a 
               href="/about" 
-              className="hidden lg:inline-flex items-center justify-center px-6 py-3 rounded-full text-xs font-semibold tracking-wide text-white transition-all duration-300 hover:scale-105 cursor-target neon-border-cyan bg-cyan-500/5 hover:bg-cyan-500/15"
+              className="hidden lg:inline-flex items-center justify-center px-7 py-3.5 rounded-full text-lg sm:text-xl font-semibold tracking-wide text-white transition-all duration-300 hover:scale-105 cursor-target neon-border-cyan bg-cyan-500/5 hover:bg-cyan-500/15"
             >
               Know More About Us
             </a>
@@ -314,7 +314,7 @@ export default function Home() {
             
             <a 
               href="/about" 
-              className="inline-flex lg:hidden items-center justify-center px-6 py-3 rounded-full text-xs font-semibold tracking-wide text-white transition-all duration-300 hover:scale-105 cursor-target neon-border-cyan bg-cyan-500/5 hover:bg-cyan-500/15"
+              className="inline-flex lg:hidden items-center justify-center px-7 py-3.5 rounded-full text-lg sm:text-xl font-semibold tracking-wide text-white transition-all duration-300 hover:scale-105 cursor-target neon-border-cyan bg-cyan-500/5 hover:bg-cyan-500/15"
             >
               Know More About Us
             </a>
@@ -342,7 +342,7 @@ export default function Home() {
 
             <a 
               href="/team" 
-              className="inline-flex lg:hidden items-center justify-center px-6 py-3 rounded-full text-xs font-semibold tracking-wide text-white transition-all duration-300 hover:scale-105 cursor-target neon-border-purple bg-purple-500/5 hover:bg-purple-500/15 text-center"
+              className="inline-flex lg:hidden items-center justify-center px-7 py-3.5 rounded-full text-lg sm:text-xl font-semibold tracking-wide text-white transition-all duration-300 hover:scale-105 cursor-target neon-border-purple bg-purple-500/5 hover:bg-purple-500/15 text-center"
             >
               Meet the people making it happen
             </a>
@@ -350,20 +350,20 @@ export default function Home() {
 
           <div className="flex-1 text-right z-10 flex flex-col items-end sec3-text">
             <div className="mb-4">
-              <span className="text-[11px] font-bold tracking-widest text-[#7C3AED] uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">The Family</span>
+              <span className="text-lg sm:text-xl font-bold tracking-widest text-[#7C3AED] uppercase bg-purple-500/10 px-4 py-1.5 rounded-full border border-purple-500/20">The Family</span>
             </div>
 
-            <ScrollReveal baseOpacity={0.05} baseRotation={-2} blurStrength={6} textClassName="text-xl sm:text-2xl lg:text-4xl font-extrabold mb-5 tracking-tight font-space-grotesk text-white">
+            <ScrollReveal baseOpacity={0.05} baseRotation={-2} blurStrength={6} textClassName="text-2xl sm:text-3xl lg:text-5xl font-extrabold mb-5 tracking-tight font-space-grotesk text-white">
               Meet the people making it happen
             </ScrollReveal>
 
-            <ScrollReveal baseOpacity={0.1} baseRotation={0} blurStrength={4} textClassName="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed mb-6 max-w-xl ml-auto text-right">
+            <ScrollReveal baseOpacity={0.1} baseRotation={0} blurStrength={4} textClassName="text-gray-300 text-2xl sm:text-[28px] md:text-[32px] leading-relaxed mb-6 max-w-2xl ml-auto text-right font-normal">
               Be it the smallest achievements or the largest accomplishments, it requires the support and dedication of every member of the team. All our endeavours are nothing but a display of the united attempts of our zestful squad. Meet the MNTC family, the dynamic gang behind it all.
             </ScrollReveal>
 
             <a 
               href="/team" 
-              className="hidden lg:inline-flex items-center justify-center px-6 py-3 rounded-full text-xs font-semibold tracking-wide text-white transition-all duration-300 hover:scale-105 cursor-target neon-border-purple bg-purple-500/5 hover:bg-purple-500/15"
+              className="hidden lg:inline-flex items-center justify-center px-7 py-3.5 rounded-full text-lg sm:text-xl font-semibold tracking-wide text-white transition-all duration-300 hover:scale-105 cursor-target neon-border-purple bg-purple-500/5 hover:bg-purple-500/15"
             >
               Meet the people making it happen
             </a>
@@ -386,10 +386,10 @@ export default function Home() {
             <div className="absolute inset-0 opacity-5 pointer-events-none flex justify-center items-center overflow-hidden">
               <span className="text-[35vw] md:text-[40vw] font-bold text-[#00FFDF] select-none">π</span>
             </div>
-            <div className="flex-0 lg:flex-1 flex flex-col justify-center z-10 max-w-lg">
-              <span className="text-[11px] font-bold tracking-widest text-[#00FFDF] uppercase mb-2 lg:mb-3">PILLAR 01</span>
-              <h2 className="text-lg sm:text-2xl lg:text-4xl font-black font-space-grotesk text-white mb-3 lg:mb-5 uppercase">Mathematics & logic</h2>
-              <p className="text-gray-400 text-xs sm:text-sm md:text-base leading-relaxed mb-4 lg:mb-6">
+            <div className="flex-0 lg:flex-1 flex flex-col justify-center z-10 max-w-2xl">
+              <span className="text-lg sm:text-xl font-bold tracking-widest text-[#00FFDF] uppercase mb-2 lg:mb-3">PILLAR 01</span>
+              <h2 className="text-2xl sm:text-3xl lg:text-5xl font-black font-space-grotesk text-white mb-3 lg:mb-5 uppercase">Mathematics & logic</h2>
+              <p className="text-gray-400 text-2xl sm:text-[28px] md:text-[32px] leading-relaxed mb-4 lg:mb-6">
                 At our core, we explore the deep beauty of mathematics. From statistical modeling and game theory to complex quantitative ciphers and logical analysis, we cultivate the skills required to unlock numerical secrets.
               </p>
             </div>
@@ -403,10 +403,10 @@ export default function Home() {
             <div className="absolute inset-0 opacity-5 pointer-events-none flex justify-center items-center overflow-hidden">
               <span className="text-[35vw] md:text-[40vw] font-bold text-[#7C3AED] select-none">&lt;/&gt;</span>
             </div>
-            <div className="flex-0 lg:flex-1 flex flex-col justify-center z-10 max-w-lg">
-              <span className="text-[11px] font-bold tracking-widest text-[#7C3AED] uppercase mb-2 lg:mb-3">PILLAR 02</span>
-              <h2 className="text-lg sm:text-2xl lg:text-4xl font-black font-space-grotesk text-white mb-3 lg:mb-5 uppercase">Software & technology</h2>
-              <p className="text-gray-400 text-xs sm:text-sm md:text-base leading-relaxed mb-4 lg:mb-6">
+            <div className="flex-0 lg:flex-1 flex flex-col justify-center z-10 max-w-2xl">
+              <span className="text-lg sm:text-xl font-bold tracking-widest text-[#7C3AED] uppercase mb-2 lg:mb-3">PILLAR 02</span>
+              <h2 className="text-2xl sm:text-3xl lg:text-5xl font-black font-space-grotesk text-white mb-3 lg:mb-5 uppercase">Software & technology</h2>
+              <p className="text-gray-400 text-2xl sm:text-[28px] md:text-[32px] leading-relaxed mb-4 lg:mb-6">
                 We merge code with logic. By constructing digital tools, exploring data structures and algorithms, building modern web interfaces, and diving into cloud solutions, we pave the way for technical excellence.
               </p>
             </div>
@@ -420,10 +420,10 @@ export default function Home() {
             <div className="absolute inset-0 opacity-5 pointer-events-none flex justify-center items-center overflow-hidden">
               <span className="text-[30vw] md:text-[35vw] font-bold text-[#00FFDF] select-none">❖</span>
             </div>
-            <div className="flex-0 lg:flex-1 flex flex-col justify-center z-10 max-w-lg">
-              <span className="text-[11px] font-bold tracking-widest text-[#00FFDF] uppercase mb-2 lg:mb-3">PILLAR 03</span>
-              <h2 className="text-lg sm:text-2xl lg:text-4xl font-black font-space-grotesk text-white mb-3 lg:mb-5 uppercase">Design & Media</h2>
-              <p className="text-gray-400 text-xs sm:text-sm md:text-base leading-relaxed mb-4 lg:mb-6">
+            <div className="flex-0 lg:flex-1 flex flex-col justify-center z-10 max-w-2xl">
+              <span className="text-lg sm:text-xl font-bold tracking-widest text-[#00FFDF] uppercase mb-2 lg:mb-3">PILLAR 03</span>
+              <h2 className="text-2xl sm:text-3xl lg:text-5xl font-black font-space-grotesk text-white mb-3 lg:mb-5 uppercase">Design & Media</h2>
+              <p className="text-gray-400 text-2xl sm:text-[28px] md:text-[32px] leading-relaxed mb-4 lg:mb-6">
                 Creativity is our lens. We design vector assets, render motion graphics, compose visual identities, and compile stories to establish a compelling brand presence for our club in all verticals.
               </p>
             </div>
@@ -440,7 +440,7 @@ export default function Home() {
       {/* Section 5: Alternating Major Events Showcase */}
       <section className="relative max-w-7xl mx-auto px-6 py-10 md:py-20 z-10 select-none">
         <div className="text-center mb-12 md:mb-16">
-          <span className="text-[11px] font-bold tracking-widest text-[#00FFDF] uppercase bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">OUR BRAND</span>
+          <span className="text-lg sm:text-xl font-bold tracking-widest text-[#00FFDF] uppercase bg-cyan-500/10 px-4 py-1.5 rounded-full border border-cyan-500/20">OUR BRAND</span>
           <ScrollReveal baseOpacity={0.05} baseRotation={2} blurStrength={6} textClassName="text-2xl md:text-4xl lg:text-5xl font-black font-space-grotesk text-white mt-3 uppercase">
             Major Club Events
           </ScrollReveal>
@@ -463,14 +463,14 @@ export default function Home() {
               </div>
             </div>
             <div className="flex-1 z-10 event-txt-wrap">
-              <span className="text-[11px] font-bold tracking-widest text-[#00FFDF] uppercase bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">Workshop</span>
-              <h3 className="text-lg md:text-2xl lg:text-3xl font-extrabold font-space-grotesk text-white mt-3 mb-4 uppercase">Design and UI UX Workshop</h3>
-              <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed mb-6">
+              <span className="text-lg sm:text-xl font-bold tracking-widest text-[#00FFDF] uppercase bg-cyan-500/10 px-4 py-1.5 rounded-full border border-cyan-500/20">Workshop</span>
+              <h3 className="text-2xl md:text-3xl lg:text-4xl font-extrabold font-space-grotesk text-white mt-3 mb-4 uppercase">Design and UI UX Workshop</h3>
+              <p className="text-gray-300 text-2xl sm:text-[28px] md:text-[32px] leading-relaxed mb-6">
                 Ever been fascinated by website designs or by the incredible posters Marvel and Netflix keep churning out? Design rules the world. You don't need to learn drawing and sketching in order to create extraordinary designs in today's world. We, at Maths N Tech Club, as always, are back with our very own Design and UI UX Workshop to save you all the effort. On completion of the workshop, you will be well acquainted with the basics and practical implementation of visual design and UI/UX.
               </p>
               <a 
                 href="/events" 
-                className="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-xs font-semibold tracking-wide text-white transition-all duration-300 hover:scale-105 cursor-target neon-border-cyan bg-cyan-500/5 hover:bg-cyan-500/15"
+                className="inline-flex items-center justify-center px-7 py-3 rounded-full text-lg sm:text-xl font-semibold tracking-wide text-white transition-all duration-300 hover:scale-105 cursor-target neon-border-cyan bg-cyan-500/5 hover:bg-cyan-500/15"
               >
                 Explore Details
               </a>
@@ -491,14 +491,14 @@ export default function Home() {
               </div>
             </div>
             <div className="flex-1 z-10 event-txt-wrap lg:text-right">
-              <span className="text-[11px] font-bold tracking-widest text-[#7C3AED] uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">Aarohan event</span>
-              <h3 className="text-lg md:text-2xl lg:text-3xl font-extrabold font-space-grotesk text-white mt-3 mb-4 uppercase">Call Out Sherlock</h3>
-              <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed mb-6">
+              <span className="text-lg sm:text-xl font-bold tracking-widest text-[#7C3AED] uppercase bg-purple-500/10 px-4 py-1.5 rounded-full border border-purple-500/20">Aarohan event</span>
+              <h3 className="text-2xl md:text-3xl lg:text-4xl font-extrabold font-space-grotesk text-white mt-3 mb-4 uppercase">Call Out Sherlock</h3>
+              <p className="text-gray-300 text-2xl sm:text-[28px] md:text-[32px] leading-relaxed mb-6">
                 Will you be excited to hear that we are back again with an enthralling opportunity to unleash the hidden detective inside of you? Well, this Aarohan we have arranged for a wholesome breath-taking experience where you can employ your investigating skills gathered by binge-watching Sherlock and other detective series. It’s time to prepare yourself and nourish the mystery solver in you. All you need is to reveal the identity of the culprit convincingly after examining the given clues and evidence. CALL OUT SHERLOCK brings forth the amazing opportunity to probe the mystery case and deduce the solution to the puzzle from a logical interpretation of the clues. Amazing prizes await you!
               </p>
               <a 
                 href="/events" 
-                className="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-xs font-semibold tracking-wide text-white transition-all duration-300 hover:scale-105 cursor-target neon-border-purple bg-purple-500/5 hover:bg-purple-500/15"
+                className="inline-flex items-center justify-center px-7 py-3 rounded-full text-lg sm:text-xl font-semibold tracking-wide text-white transition-all duration-300 hover:scale-105 cursor-target neon-border-purple bg-purple-500/5 hover:bg-purple-500/15"
               >
                 Explore Details
               </a>
@@ -519,14 +519,14 @@ export default function Home() {
               </div>
             </div>
             <div className="flex-1 z-10 event-txt-wrap">
-              <span className="text-[11px] font-bold tracking-widest text-[#00FFDF] uppercase bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">Aarohan Event</span>
-              <h3 className="text-lg md:text-2xl lg:text-3xl font-extrabold font-space-grotesk text-white mt-3 mb-4 uppercase">Terrorist Takedown</h3>
-              <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed mb-6">
+              <span className="text-lg sm:text-xl font-bold tracking-widest text-[#00FFDF] uppercase bg-cyan-500/10 px-4 py-1.5 rounded-full border border-cyan-500/20">Aarohan Event</span>
+              <h3 className="text-2xl md:text-3xl lg:text-4xl font-extrabold font-space-grotesk text-white mt-3 mb-4 uppercase">Terrorist Takedown</h3>
+              <p className="text-gray-300 text-2xl sm:text-[28px] md:text-[32px] leading-relaxed mb-6">
                Bored of the same old monotonous tasks and a keen desire to go out, reach into the unknown and find that treasure, but terrified of this virus? We feel you Master Snow. The Night’s Watch is definitely not where you belong. This Aarohan, Team Aavishkar presents before you the annual edition of the prolific treasure hunt, TERRORIST TAKEDOWN! Never let your guard down as you reach out to the east of Essos and to the west of Westeros to find the answers to the mysteries. But always keep in mind, one wrong step and you might as well fall into the Dragon's breath! So what are you waiting for? Bring out the gothic fanatic inside you as you unravel all these mysteries!
               </p>
               <a 
                 href="/events" 
-                className="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-xs font-semibold tracking-wide text-white transition-all duration-300 hover:scale-105 cursor-target neon-border-cyan bg-cyan-500/5 hover:bg-cyan-500/15"
+                className="inline-flex items-center justify-center px-7 py-3 rounded-full text-lg sm:text-xl font-semibold tracking-wide text-white transition-all duration-300 hover:scale-105 cursor-target neon-border-cyan bg-cyan-500/5 hover:bg-cyan-500/15"
               >
                 Explore Details
               </a>
@@ -547,14 +547,14 @@ export default function Home() {
               </div>
             </div>
             <div className="flex-1 z-10 event-txt-wrap lg:text-right">
-              <span className="text-[11px] font-bold tracking-widest text-[#7C3AED] uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">Workshop</span>
-              <h3 className="text-lg md:text-2xl lg:text-3xl font-extrabold font-space-grotesk text-white mt-3 mb-4 uppercase">Stock Market Workshop</h3>
-              <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed mb-6">
+              <span className="text-lg sm:text-xl font-bold tracking-widest text-[#7C3AED] uppercase bg-purple-500/10 px-4 py-1.5 rounded-full border border-purple-500/20">Workshop</span>
+              <h3 className="text-2xl md:text-3xl lg:text-4xl font-extrabold font-space-grotesk text-white mt-3 mb-4 uppercase">Stock Market Workshop</h3>
+              <p className="text-gray-300 text-2xl sm:text-[28px] md:text-[32px] leading-relaxed mb-6">
                Do you ever imagine yourself as a star investor ruling the markets of the Stock Exchange and reaping sumptuous? Isn’t it worth it to take a chance to be the one, to be the billionaires? Learning to live on less than you have, so you can have money back and money to invest. Let's master this trick to prevent us fall short of a few thousands to keep our month from cruising. Thus, Maths N Tech Club (MNTC) brings forth the Stock Market Workshop keeping in mind its high scale utility amongst the youngster. Gear up to nourish the preliminary roots of your investment journey and discover the basics of Stock Market and Trading. The workshop will walk you through the new learning vertical making the Stock Market concepts seem easy.  
               </p>
               <a 
                 href="/events" 
-                className="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-xs font-semibold tracking-wide text-white transition-all duration-300 hover:scale-105 cursor-target neon-border-purple bg-purple-500/5 hover:bg-purple-500/15"
+                className="inline-flex items-center justify-center px-7 py-3 rounded-full text-lg sm:text-xl font-semibold tracking-wide text-white transition-all duration-300 hover:scale-105 cursor-target neon-border-purple bg-purple-500/5 hover:bg-purple-500/15"
               >
                 Explore Details
               </a>
@@ -570,13 +570,13 @@ export default function Home() {
       <div className="relative w-full bg-[#08070d] py-10 select-none overflow-hidden max-w-7xl mx-auto px-4 sm:px-6">
         {/* Gallery Title Block */}
         <div className="text-center mb-8 relative z-10 px-6">
-          <span className="text-[11px] font-bold tracking-widest text-[#7C3AED] uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">
+          <span className="text-lg sm:text-xl font-bold tracking-widest text-[#7C3AED] uppercase bg-purple-500/10 px-4 py-1.5 rounded-full border border-purple-500/20">
             MEMORIES
           </span>
-          <h2 className="text-xl sm:text-3xl md:text-4xl font-black font-space-grotesk text-white mt-3 uppercase">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black font-space-grotesk text-white mt-3 uppercase">
             Club Gallery
           </h2>
-          <p className="text-gray-400 mt-2 text-xs md:text-sm max-w-xl mx-auto font-sans">
+          <p className="text-gray-400 mt-2 text-2xl md:text-[28px] max-w-xl mx-auto font-sans">
             Real moments, real people.
           </p>
         </div>
@@ -607,7 +607,7 @@ export default function Home() {
 
         {/* Subtext info */}
         <div className="text-center mt-6 relative z-10 select-none">
-          <span className="text-[10px] tracking-[0.25em] font-mono text-gray-500 uppercase">
+          <span className="text-lg sm:text-xl tracking-[0.2em] font-mono text-gray-500 uppercase">
             ✦ Hover or move cursor to interact ✦
           </span>
         </div>

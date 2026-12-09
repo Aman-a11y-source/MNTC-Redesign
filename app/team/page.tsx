@@ -53,7 +53,7 @@ export default function TeamPage() {
           <button
             key={idx}
             onClick={() => setActiveTab(tab.value)}
-            className={`px-5 py-2.5 rounded-full text-xs md:text-sm font-bold tracking-wider uppercase transition-all duration-300 border cursor-target ${
+            className={`px-5 py-2.5 rounded-full text-sm md:text-base font-bold tracking-wider uppercase transition-all duration-300 border cursor-target ${
               activeTab === tab.value
                 ? "bg-gradient-to-r from-[#7C3AED] to-[#5227FF] border-[#7C3AED] text-white shadow-[0_0_15px_rgba(124,58,237,0.4)] scale-105"
                 : "bg-[#0e0d19]/80 border-white/5 text-gray-400 hover:text-white hover:border-white/20"
@@ -71,7 +71,7 @@ export default function TeamPage() {
             <button
               key={idx}
               onClick={() => setActiveAlumniTab(tab.value)}
-              className={`px-4 py-2 rounded-full text-[11px] md:text-xs font-bold tracking-wider uppercase transition-all duration-300 border cursor-target ${
+              className={`px-4 py-2 rounded-full text-sm md:text-base font-bold tracking-wider uppercase transition-all duration-300 border cursor-target ${
                 activeAlumniTab === tab.value
                   ? "bg-[#00FFDF]/10 border-[#00FFDF] text-[#00FFDF] shadow-[0_0_10px_rgba(0,255,223,0.2)]"
                   : "bg-[#0e0d19]/50 border-white/5 text-gray-500 hover:text-white"
@@ -160,10 +160,10 @@ export default function TeamPage() {
                 </div>
 
                 {/* Text details */}
-                <h3 className="text-sm sm:text-base md:text-xl font-bold font-space-grotesk tracking-tight text-white mb-0.5 group-hover:text-[#00FFDF] transition-colors duration-300">
+                <h3 className="text-lg sm:text-2xl md:text-3xl font-bold font-space-grotesk tracking-tight text-white mb-1 group-hover:text-[#00FFDF] transition-colors duration-300">
                   {m.name}
                 </h3>
-                <p className="text-[11px] sm:text-xs md:text-sm text-gray-400 font-sans tracking-wide">
+                <p className="text-sm sm:text-lg md:text-xl text-gray-400 font-sans tracking-wide">
                   {m.position}
                 </p>
 
@@ -225,7 +225,7 @@ export default function TeamPage() {
           </div>
         ) : (
           <div className="text-center py-20">
-            <p className="text-gray-500 font-medium">No members found in this group.</p>
+            <p className="text-gray-500 text-lg sm:text-2xl font-medium">No members found in this group.</p>
           </div>
         )}
       </div>
