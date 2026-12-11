@@ -75,7 +75,7 @@ export default function FloatingTextBg() {
           line-height: 1.3;
           padding: 0.4em 0;
           font-weight: 900;
-          font-family: var(--font-sg), system-ui, sans-serif;
+          font-family: 'Space Grotesk', sans-serif;
           text-transform: uppercase;
           letter-spacing: 0.05em;
           writing-mode: vertical-rl;
@@ -89,7 +89,7 @@ export default function FloatingTextBg() {
 
         /* Hide vertical margin text on smaller tablets/mobile screens */
         @media (max-width: 1100px) {
-          .v-col-left, .v-col-right { display: none !important; }
+          .v-col-left, .v-col-right { display: none; }
         }
       `}</style>
 
@@ -122,7 +122,7 @@ export default function FloatingTextBg() {
                 style={{
                   animationDuration: `${row.dur}s`,
                   fontSize: row.size,
-                  fontFamily: "var(--font-sg), system-ui, sans-serif",
+                  fontFamily: "'Space Grotesk', sans-serif",
                   fontWeight: 900,
                   letterSpacing: "0.04em",
                   textTransform: "uppercase",

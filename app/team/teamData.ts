@@ -1,5 +1,4 @@
 // Team member data for Maths N Tech Club (MNTC)
-import type { TeamGroup } from "@/app/lib/types";
 
 export interface TeamMember {
   id: number;
@@ -1177,15 +1176,3 @@ export const teamData: Record<string, TeamCategory> = {
     ]
   }
 };
-
-/** Tab order on the team page; alumni batches go under the "Alumni" tab. */
-const ORDER = ["faculty", "fourthYear", "thirdYear", "secondYear"];
-
-export const teamGroups: TeamGroup[] = [...ORDER.filter((k) => k in teamData), ...Object.keys(teamData).filter((k) => !ORDER.includes(k))].map(
-  (key) => ({
-    key,
-    label: teamData[key].categoryName,
-    kind: key === "faculty" ? "faculty" : key.startsWith("alumni_") ? "alumni" : "current",
-    members: teamData[key].members.map((m) => ({ ...m, groupKey: key })),
-  })
-);

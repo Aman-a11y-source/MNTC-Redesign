@@ -39,7 +39,7 @@
 }
 
 .sm-logo-text {
-  font-family: var(--font-sg), system-ui, sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   letter-spacing: 0.1em;
   text-shadow: 0 0 10px rgba(0, 255, 223, 0.4);
 }
@@ -202,7 +202,7 @@
   color: #fff;
   transition: transform 0.3s, color 0.3s;
   position: relative;
-  font-family: var(--font-sg), system-ui, sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
 }
 
 .sm-panel-itemLabel {
@@ -225,22 +225,6 @@
 .sm-panel-item:hover {
   color: var(--sm-accent);
   transform: translateX(10px);
-}
-
-.sm-panel-item.is-active {
-  color: var(--sm-accent);
-}
-
-.sm-panel-item.is-active .sm-panel-itemLabel::after {
-  content: '';
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-left: 14px;
-  border-radius: 9999px;
-  background: var(--sm-accent);
-  box-shadow: 0 0 10px var(--sm-accent);
-  vertical-align: middle;
 }
 
 .sm-panel-list[data-numbering] .sm-panel-item::before {

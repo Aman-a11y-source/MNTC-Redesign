@@ -2,7 +2,6 @@
 
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import './DriftWall.css';
-import { useReducedMotion } from '../hooks/useMediaQuery';
 
 export interface DriftWallItem {
   image: string;
@@ -34,8 +33,6 @@ interface DriftWallProps {
   overlayColor?: string;
   className?: string;
   style?: React.CSSProperties;
-  /** Called when a tile without `href` is clicked or activated with Enter/Space. */
-  onSelect?: (item: DriftWallItem) => void;
 }
 
 const DEFAULT_ITEMS: DriftWallItem[] = Array.from({ length: 15 }, (_, i) => {
@@ -47,6 +44,9 @@ const DEFAULT_ITEMS: DriftWallItem[] = Array.from({ length: 15 }, (_, i) => {
   };
 });
 
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const columnFactor = (index: number, variance: number) => {
   const pseudo = ((index * 0.6180339887 + 0.35) % 1) * 2 - 1;
   return 1 + variance * pseudo;
@@ -54,7 +54,6 @@ const columnFactor = (index: number, variance: number) => {
 
 const DriftWall: React.FC<DriftWallProps> = ({
   items = DEFAULT_ITEMS,
-  onSelect,
   columns = 5,
   tileWidth = 200,
   tileHeight = 132,
@@ -94,7 +93,15 @@ const DriftWall: React.FC<DriftWallProps> = ({
   const [containerHeight, setContainerHeight] = useState(600);
   const [activeId, setActiveId] = useState<string | null>(null);
   const activeIdRef = useRef<string | null>(null);
-  const reduced = useReducedMotion();
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    setReduced(prefersReducedMotion());
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   const columnItems = useMemo(() => {
     const cols: DriftWallItem[][] = Array.from({ length: columns }, () => []);
@@ -296,24 +303,7 @@ const DriftWall: React.FC<DriftWallProps> = ({
       );
     }
     return (
-      <div
-        key={id}
-        tabIndex={0}
-        role="button"
-        aria-label={item.title || 'Open photo'}
-        {...commonProps}
-        onClick={onSelect ? () => onSelect(item) : undefined}
-        onKeyDown={
-          onSelect
-            ? (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  onSelect(item);
-                }
-              }
-            : undefined
-        }
-      >
+      <div key={id} tabIndex={0} role="button" aria-label={item.title ?? 'tile'} {...commonProps}>
         {inner}
       </div>
     );

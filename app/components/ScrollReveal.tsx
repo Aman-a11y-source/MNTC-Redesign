@@ -3,18 +3,13 @@
 import React, { useEffect, useRef, useMemo, ReactNode } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { prefersReducedMotion } from '../hooks/useMediaQuery';
 
 import './ScrollReveal.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-type RevealTag = 'h1' | 'h2' | 'h3' | 'p' | 'div';
-
 interface ScrollRevealProps {
   children: ReactNode;
-  /** Element to render. Use 'p' for body copy so it isn't announced as a heading. */
-  as?: RevealTag;
   scrollContainerRef?: React.RefObject<HTMLElement | null>;
   enableBlur?: boolean;
   baseOpacity?: number;
@@ -26,15 +21,11 @@ interface ScrollRevealProps {
   wordAnimationEnd?: string;
 }
 
-/** Text should never start fully invisible: keeps it readable before/without scrolling. */
-const MIN_OPACITY = 0.25;
-
 const ScrollReveal: React.FC<ScrollRevealProps> = ({
   children,
-  as: Tag = 'h2',
   scrollContainerRef,
   enableBlur = true,
-  baseOpacity = 0.25,
+  baseOpacity = 0.1,
   baseRotation = 3,
   blurStrength = 4,
   containerClassName = '',
@@ -42,7 +33,7 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
   rotationEnd = 'bottom bottom',
   wordAnimationEnd = 'bottom bottom'
 }) => {
-  const containerRef = useRef<HTMLElement>(null);
+  const containerRef = useRef<HTMLHeadingElement>(null);
 
   const splitText = useMemo(() => {
     if (typeof children !== 'string') return children;
@@ -58,10 +49,9 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
 
   useEffect(() => {
     const el = containerRef.current;
-    if (!el || prefersReducedMotion()) return;
+    if (!el) return;
 
     const scroller = scrollContainerRef && scrollContainerRef.current ? scrollContainerRef.current : window;
-    const startOpacity = Math.max(MIN_OPACITY, baseOpacity);
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -86,7 +76,7 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
 
       gsap.fromTo(
         wordElements,
-        { opacity: startOpacity, willChange: 'opacity' },
+        { opacity: baseOpacity, willChange: 'opacity' },
         {
           ease: 'none',
           opacity: 1,
@@ -126,10 +116,10 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
     };
   }, [scrollContainerRef, enableBlur, baseRotation, baseOpacity, rotationEnd, wordAnimationEnd, blurStrength]);
 
-  return React.createElement(
-    Tag,
-    { ref: containerRef, className: `scroll-reveal ${containerClassName}`.trim() },
-    <span className={`scroll-reveal-text ${textClassName}`.trim()}>{splitText}</span>
+  return (
+    <h2 ref={containerRef} className={`scroll-reveal ${containerClassName}`.trim()}>
+      <span className={`scroll-reveal-text ${textClassName}`.trim()}>{splitText}</span>
+    </h2>
   );
 };
 
