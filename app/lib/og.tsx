@@ -2,23 +2,13 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
-import { LOGO_PATH, LOGO_VIEWBOX } from "../hud/logoPath";
+import { LOGO_PATH, LOGO_VIEWBOX } from "../components/logoPath";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
 
 const CYAN = "#00FFDF";
 const PURPLE = "#7C3AED";
-
-/** The ∞ the site's world is built on, drawn faintly behind every card. */
-const INF = (() => {
-  let d = "";
-  for (let i = 0; i <= 160; i++) {
-    const t = (i / 160) * Math.PI * 2, s = Math.sin(t), c = Math.cos(t), k = 1 + s * s;
-    d += `${i ? "L" : "M"}${(600 + (560 * c) / k).toFixed(1)} ${(315 + (560 * s * c) / k).toFixed(1)}`;
-  }
-  return d;
-})();
 
 /**
  * An image from /public (e.g. "/events/BRAINDARTS.png") as a JPEG data URI.
@@ -56,17 +46,13 @@ export async function renderOg({ eyebrow, title, subtitle, image, tone = "cyan" 
           width: "100%",
           height: "100%",
           display: "flex",
-          background: "#05040a",
-          position: "relative",
+          background: "#07060b",
           backgroundImage: `radial-gradient(circle at 15% 20%, ${PURPLE}40, transparent 45%), radial-gradient(circle at 90% 90%, ${CYAN}26, transparent 45%)`,
           fontFamily: "Space Grotesk",
           color: "#fff",
           padding: 64,
         }}
       >
-        <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: "absolute", left: 0, top: 0 }}>
-          <path d={INF} fill="none" stroke={accent} strokeOpacity={0.18} strokeWidth={2} />
-        </svg>
         <div style={{ display: "flex", flexDirection: "column", flex: 1, justifyContent: "space-between" }}>
           <svg width="180" height="59" viewBox={LOGO_VIEWBOX} fill={CYAN}>
             <path d={LOGO_PATH} />
@@ -78,6 +64,7 @@ export async function renderOg({ eyebrow, title, subtitle, image, tone = "cyan" 
                 display: "flex",
                 alignSelf: "flex-start",
                 padding: "8px 20px",
+                borderRadius: 999,
                 border: `2px solid ${accent}80`,
                 background: `${accent}1a`,
                 color: accent,
@@ -96,7 +83,7 @@ export async function renderOg({ eyebrow, title, subtitle, image, tone = "cyan" 
 
           <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 24, color: "#9ca3af" }}>
             <div style={{ width: 64, height: 4, borderRadius: 4, background: `linear-gradient(90deg, ${PURPLE}, ${CYAN})` }} />
-            Maths N Tech Club · NIT Durgapur · Beyond Infinity
+            Maths N Tech Club · NIT Durgapur
           </div>
         </div>
 
@@ -107,7 +94,7 @@ export async function renderOg({ eyebrow, title, subtitle, image, tone = "cyan" 
               src={image}
               width={372}
               height={500}
-              style={{ objectFit: "cover", border: `3px solid ${accent}66`, boxShadow: `0 0 60px ${accent}40` }}
+              style={{ objectFit: "cover", borderRadius: 24, border: `3px solid ${accent}66`, boxShadow: `0 0 60px ${accent}40` }}
             />
           </div>
         )}

@@ -11,28 +11,22 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "anveshan:pages": "node scripts/pdf-to-pages.mjs",
-    "images": "node scripts/optimize-images.mjs",
-    "textures": "node scripts/make-textures.mjs"
+    "images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.9",
-    "@react-three/fiber": "^9.8.2",
-    "@react-three/postprocessing": "^3.2.2",
     "@use-gesture/react": "^10.3.1",
     "gsap": "^3.15.0",
     "next": "^16.2.10",
     "page-flip": "^2.0.7",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "sharp": "^0.35.6",
-    "three": "^0.187.0"
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^22.20.8",
     "@types/react": "^19.1.12",
     "@types/react-dom": "^19.1.9",
-    "@types/three": "^0.187.0",
     "eslint": "^9",
     "eslint-config-next": "^16.2.10",
     "tailwindcss": "^4",

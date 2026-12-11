@@ -1,0 +1,112 @@
+#intro-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10001; /* above page transition (9999), below custom cursor */
+  overflow: hidden;
+  cursor: pointer;
+  /* Failsafe: if scripts never run, get out of the way after 4.5s */
+  animation: intro-failsafe 0.3s 4.5s forwards;
+}
+
+html.intro-seen #intro-loader {
+  display: none;
+}
+
+@keyframes intro-failsafe {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+.intro-curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background: #08070d;
+  will-change: transform;
+}
+.intro-curtain--l { left: 0; }
+.intro-curtain--r { right: 0; }
+/* edge glow only once the curtains start to part (avoids a seam while closed) */
+#intro-loader.is-opening .intro-curtain--l { box-shadow: 6px 0 32px rgba(0, 255, 223, 0.12); }
+#intro-loader.is-opening .intro-curtain--r { box-shadow: -6px 0 32px rgba(124, 58, 237, 0.12); }
+
+/* the custom cursor would sit on top of the mark; use the native pointer during the intro */
+html.intro-playing .target-cursor-wrapper { opacity: 0; }
+
+.intro-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-family: var(--font-sg), system-ui, sans-serif;
+}
+
+.intro-fib {
+  position: absolute;
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
+  font-weight: 900;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.intro-fib-label {
+  font-size: clamp(1rem, 2.4vw, 1.6rem);
+  color: #7c3aed;
+  font-style: italic;
+}
+.intro-fib-label sub { font-size: 0.6em; color: rgba(255, 255, 255, 0.5); font-style: normal; }
+.intro-fib-n {
+  display: inline-block;
+  font-size: clamp(2.6rem, 9vw, 6.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 24px rgba(0, 255, 223, 0.35);
+}
+
+.intro-svg {
+  width: min(78vw, 460px);
+  height: auto;
+  overflow: visible;
+}
+.intro-inf {
+  fill: #00ffdf;
+  fill-opacity: 0;
+  stroke: url(#intro-grad);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 12px rgba(0, 255, 223, 0.5));
+}
+
+.intro-tagline {
+  position: absolute;
+  top: calc(50% + min(16vw, 92px));
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: rgba(0, 255, 223, 0.75);
+  opacity: 0;
+}
+
+.intro-skip {
+  position: absolute;
+  left: clamp(1.5rem, 4vw, 3.5rem);
+  bottom: clamp(1.5rem, 4vw, 3rem);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+}
+@media (hover: none) {
+  .intro-skip { display: none; }
+}

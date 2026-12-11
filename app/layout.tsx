@@ -1,17 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Manrope, Unbounded } from "next/font/google";
+import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import "./hud/hud.css";
-import { BOOT_SCRIPT } from "./hud/boot";
-import Hud from "./hud/Hud";
-import Loader from "./hud/Loader";
-import Cursor from "./hud/Cursor";
-import Horizon from "./hud/Horizon";
-import WorldMount from "./hud/WorldMount";
+import { INTRO_HEAD_SCRIPT } from "./components/IntroLoader";
+import SiteChrome from "./components/SiteChrome";
 
-const display = Unbounded({ variable: "--font-display", subsets: ["latin"], weight: ["400", "600", "800"], display: "swap" });
-const body = Manrope({ variable: "--font-body", subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap" });
-const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "500", "600"], display: "swap" });
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-sg",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
+});
 
 const DESCRIPTION =
   "Maths N Tech Club (MNTC), NIT Durgapur. The official knowledge club of National Institute of Technology, Durgapur.";
@@ -31,39 +29,25 @@ export const metadata: Metadata = {
     siteName: "Maths N Tech Club, NIT Durgapur",
     title: "MNTC | NIT Durgapur",
     description: DESCRIPTION,
+    // image: app/opengraph-image.tsx (generated), overridden per event and for Anveshan
   },
   twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05040a",
+  themeColor: "#08070d",
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    // The boot script adds world / boot classes to <html> before hydration.
-    <html
-      lang="en"
-      data-scroll-behavior="smooth"
-      className={`${display.variable} ${body.variable} ${mono.variable}`}
-      suppressHydrationWarning
-    >
+    // The intro head script adds intro-* classes to <html> before hydration.
+    <html lang="en" data-scroll-behavior="smooth" className={spaceGrotesk.variable} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: INTRO_HEAD_SCRIPT }} />
       </head>
-      <body>
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[400] focus:px-4 focus:py-2 focus:bg-cyan focus:text-ink focus:font-bold">
-          Skip to content
-        </a>
-        <WorldMount />
-        <Hud />
-        <main id="main" className="relative z-[1]">
-          {children}
-        </main>
-        <Horizon />
-        <Cursor />
-        <Loader />
+      <body className="antialiased bg-[#08070d] text-[#f4f4f7] min-h-screen flex flex-col justify-between">
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );

@@ -8,21 +8,17 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
   }, [error]);
 
   return (
-    <section className="hero wrap">
-      <p className="kicker">Something broke</p>
-      <h1 className="display-xl">
-        We hit a <span className="holo">division by zero</span>
-      </h1>
-      <p className="lede">An unexpected error occurred while loading this page. Please try again.</p>
-      <div className="hero-actions">
-        <button type="button" onClick={reset} className="btn btn--solid">
-          Try again
-        </button>
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a href="/" className="btn btn--violet">
-          Go home
-        </a>
+    <div className="page-shell flex items-center">
+      <div className="container-site section-y flex flex-col items-center text-center gap-6">
+        <span className="eyebrow tone-purple">Something broke</span>
+        <h1 className="section-title">We hit a division by zero</h1>
+        <p className="body-copy text-gray-400 max-w-xl">An unexpected error occurred while loading this page. Please try again.</p>
+        <div className="flex flex-wrap gap-4 justify-center">
+          <button type="button" onClick={reset} className="btn-neon btn-neon--solid tone-cyan cursor-target">Try again</button>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a href="/" className="btn-neon tone-purple cursor-target">Go home</a>
+        </div>
       </div>
-    </section>
+    </div>
   );
 }

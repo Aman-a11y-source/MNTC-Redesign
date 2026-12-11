@@ -21,31 +21,27 @@ Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://mntc.example.org`) in production so Op
 
 ## Where things live
 
-The site is one 3D world (three.js + React Three Fiber) shaped like an ∞. Every page is a **station** on it; moving between pages flies the camera along the curve, and scrolling moves it within a station. All text, links and buttons are ordinary HTML on top of the 3D scene, so pages still work (and are indexed) without WebGL.
-
 | Path | Content |
 | --- | --- |
-| `app/page.tsx`, `app/_origin/` | Homepage (Origin station): hero, who we are, pillars, numbers, latest event, photos. |
-| `app/events/eventsData.ts` | **All events.** Category colours and date helpers are in `app/lib/events.ts`. |
-| `app/team/teamData.ts` | **All team members** by year/batch. Photos go in `public/images/member images/…` (file names are case-sensitive on the server). Domain grouping (Core, Tech, Design…) is derived from the role in `app/team/domains.ts`. |
-| `app/about/` | About page text, plus Mission/Vision/Values and FAQ in `milestones.ts`. The year rings come from the event dates (`app/lib/timeline.ts`). |
-| `app/anveshan/` | Magazine reader; edition number, PDF path, contents and featured articles in `contents.ts`. Pages are generated into `public/anveshan/pages/`. |
-| `app/hud/` | Everything around the pages: loader, corner HUD, map (`M` key), cursor, footer (`Horizon.tsx`: contact numbers, email and socials; update the coordinators each year). |
-| `app/world/` | The 3D world: `World.tsx` (canvas, camera flights, effects), `path.ts` (the ∞ and station positions), `poses.ts` (camera per station and scroll), `stations/*` (one scene per page). |
-| `app/ui/` | Small shared pieces: scroll reveal, decoding numbers, photo lightbox. |
-| `app/globals.css` | Theme colours and shared classes (`display-xl/l/m/s`, `kicker`, `lede`, `panel`, `btn`, `chip`, `field`, `wrap`, `stage`, `section`). |
+| `app/page.tsx`, `app/HomeClient.tsx` | Homepage and its text (hero lines, sections, pillars, featured events, gallery). |
+| `app/events/eventsData.ts` | **All events.** The homepage features the ids in `FEATURED_EVENT_IDS`. Category colours and date helpers are in `app/lib/events.ts`. |
+| `app/team/teamData.ts` | **All team members** by year/batch. Photos go in `public/images/member images/…` (file names are case-sensitive on the server). |
+| `app/about/` | About page text, plus Mission/Vision/Values and FAQ in `milestones.ts`. Every image in `public/images/about-dome/` appears in the 3D dome automatically. |
+| `app/anveshan/` | Magazine page; edition number, PDF path, contents and featured articles in `contents.ts`. Flipbook pages are generated into `public/anveshan/pages/`. |
+| `app/components/Footer.tsx` | Footer contact numbers, email and social links (update the coordinators each year). |
+| `app/globals.css` | Theme colours and the shared type/spacing classes (`page-title`, `section-title`, `card-title`, `body-copy`, `eyebrow`, `btn-neon`, `container-site`, `section-y`, …). Use these instead of ad-hoc sizes so pages stay consistent. |
+| `app/components/` | Shared UI: menu, footer, page transition, intro loader, custom cursor, scroll reveal, flipbook, … |
 | `docs/` | Internal club documents (not served on the website). |
 
 ## Updating content
 
-- **New event:** add an entry to `eventsList` in `app/events/eventsData.ts` and put the poster in `public/events/`, then run `npm run textures`. Use an ISO `date` (`"2026-03-14"`); set `registerUrl` (e.g. a Google Form) and it shows a *Register* button while the event is upcoming. A detail page at `/events/<id>` and a poster in the galaxy are generated automatically.
-- **Team changes:** edit `app/team/teamData.ts`, add photos, then run `npm run textures`.
+- **New event:** add an entry to `eventsList` in `app/events/eventsData.ts` and put the poster in `public/events/`. Use an ISO `date` (`"2026-03-14"`); set `registerUrl` (e.g. a Google Form) and it shows a *Register* button and the countdown banner while the event is upcoming. A detail page at `/events/<id>` is generated automatically.
+- **Team changes:** edit `app/team/teamData.ts`; the order in the file is the order on the page.
 - **New Anveshan edition:** replace the PDF in `public/anveshan/`, run `npm run anveshan:pages`, and update `app/anveshan/contents.ts` (edition, PDF path, contents, featured articles).
 - **Images:** keep photos small (about 600 px for avatars, 1600 px for gallery images). Run `npm run images` to shrink oversized ones.
-- **3D textures:** `npm run textures` writes small WebP copies of posters, gallery photos and avatars into `public/tex/` for the 3D scenes (needs ImageMagick). Run it after adding or changing images.
 
 ## Behaviour notes
 
-- **3D or 2D:** a tiny script in `<head>` (`app/hud/boot.ts`) decides before the first paint. Browsers without WebGL, visitors with *reduced motion* on, and very low-memory devices get a 2D version with the same content and features. Phones get a lighter 3D setting.
-- **Loader** plays once per browser session (`sessionStorage` key `mntc-booted`), only in 3D. Click or press any key to skip it.
-- **Links between 3D and HTML:** 3D objects talk to the pages through window events (`mntc:navigate`, `mntc:photo`, `mntc:member`, `mntc:book`); filters, search, the team year and the magazine page live in the URL so views can be shared.
+- **Intro loader** plays once per browser session (`sessionStorage` key `mntc-intro-seen`). It is skipped for users with *reduced motion* enabled. Click or press any key to skip it.
+- **Page transitions:** use `TransitionLink` for internal links, so the curtain animation plays and Cmd/Ctrl-click still opens a new tab.
+- **Reduced motion:** scroll animations, the intro and the transitions are switched off when the OS setting is on.
