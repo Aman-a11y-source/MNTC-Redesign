@@ -11,8 +11,21 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef } from "react";
 import Station from "@/app/world/Station";
 import Reveal from "@/app/ui/Reveal";
+import PageHero from "@/app/ui/PageHero";
+import SectionHead from "@/app/ui/SectionHead";
 import { ANVESHAN_EDITION, ANVESHAN_PDF, TEASERS, TOC } from "./contents";
 import { MAX_SPREAD, PAGE_COUNT, PAGE_H, PAGE_W, clampSpread, pageUrl, pagesOf, spreadOf } from "./book";
+
+const BLOCKS = [
+  {
+    title: "A Reprieve from the Monotonous",
+    text: "We are stoked to present to you the newest edition of Anveshan - the official tech magazine of Maths N Tech Club, NIT Durgapur. Feeling tired of assignments and regular 9-6 classes?",
+  },
+  {
+    title: "Fusing Maths & Technology",
+    text: "Replete with technical articles that are sure to blow up your mind, innovations of your contemporaries that would make you feel proud, and puzzles that would require your analytical skills at their peak to solve them, Anveshan is definitely the ideal magazine to provide a reprieve to you.",
+  },
+];
 
 export default function Reader() {
   const router = useRouter();
@@ -59,21 +72,37 @@ export default function Reader() {
     <>
       <Station id="library" params={{ spread }} />
 
-      <section className="wrap pt-[calc(var(--hud-h)+3.5rem)] enter">
-        <p className="kicker">Station 02 · The Library</p>
-        <h1 className="display-xl mt-6">
-          Anve<span className="holo">shan</span>
-        </h1>
-        <p className="lede mt-8 max-w-2xl">
-          Edition {ANVESHAN_EDITION} of our tech magazine. A reprieve from the monotonous: technical articles that blow your mind, innovations by your contemporaries, and
-          puzzles that need your analytical skills at their peak.
-        </p>
+      <PageHero
+        eyebrow={`Official Release · Edition ${ANVESHAN_EDITION}`}
+        title={
+          <>
+            Anve<span className="holo">shan</span>
+          </>
+        }
+        lede="The Official Tech Magazine of MNTC, NIT Durgapur"
+        actions={
+          <>
+            <a href="#read" className="btn btn--solid">
+              Read Online
+            </a>
+            <a href={ANVESHAN_PDF} download={pdfName} className="btn btn--violet">
+              Download PDF
+            </a>
+          </>
+        }
+      />
+
+      <section className="section wrap grid xl:grid-cols-2 gap-x-16 gap-y-16">
+        {BLOCKS.map((b) => (
+          <SectionHead key={b.title} eyebrow="Anveshan" title={b.title} text={b.text} />
+        ))}
       </section>
 
       {/* Book */}
-      <section ref={bookRef} className="wrap scroll-mt-[var(--hud-h)] pt-10" aria-label="Magazine reader">
+      <section ref={bookRef} id="read" className="wrap scroll-mt-[var(--hud-h)] pt-10" aria-labelledby="read-title">
+        <SectionHead id="read-title" eyebrow="Read Online" title="Flip Through Anveshan" />
         <div className="only-3d h-[68svh]" aria-hidden="true" />
-        <div className="only-2d">
+        <div className="only-2d mt-12">
           <div className={`mx-auto grid gap-1 ${pages.length > 1 ? "grid-cols-2 max-w-5xl" : "grid-cols-1 max-w-md"}`}>
             {pages.map((p) => (
               <div key={p} className="relative panel p-0 overflow-hidden" style={{ aspectRatio: `${PAGE_W} / ${PAGE_H}` }}>
@@ -97,13 +126,13 @@ export default function Reader() {
             Next →
           </button>
         </div>
-        <p className="mono mt-4 text-center text-[0.68rem] tracking-[0.22em] uppercase text-[var(--faint)] hidden md:block">← → keys turn pages · click a page edge in the book</p>
+        <p className="hint text-center mt-4! hidden md:block">← → keys turn pages · click a page to turn it</p>
       </section>
 
       {/* Contents + featured */}
-      <section className="section wrap grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-12">
+      <section className="section wrap pb-0! grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-12">
         <Reveal>
-          <h2 className="kicker">Contents</h2>
+          <p className="kicker">Contents</p>
           <ol className="mt-6 border-t border-[var(--line)]">
             {TOC.map((t) => {
               const here = spreadOf(t.page) === spread;
@@ -128,31 +157,41 @@ export default function Reader() {
         </Reveal>
         <div>
           <Reveal>
-            <h2 className="kicker">Bookmarks</h2>
+            <p className="kicker">Featured</p>
           </Reveal>
           <div className="mt-6 grid gap-4">
             {TEASERS.map((t, i) => (
               <Reveal key={t.title} delay={i * 90}>
-                <button type="button" onClick={() => goSpread(spreadOf(t.page), true)} className="panel panel--violet w-full p-6 md:p-8 text-left group" data-cursor={`Open p. ${t.page}`}>
-                  <span className="mono text-xs tracking-[0.2em] uppercase text-[var(--lilac)]">
+                <button type="button" onClick={() => goSpread(spreadOf(t.page), true)} className="panel panel--violet w-full pad text-left group">
+                  <span className="kicker text-[var(--lilac)]!">
                     {t.kicker} · p. {t.page}
                   </span>
-                  <span className="display-s block mt-3 group-hover:text-[var(--cyan)] transition-colors">{t.title}</span>
+                  <span className="card-title block mt-4">{t.title}</span>
                   <span className="muted block mt-3">{t.text}</span>
+                  <span className="cta cta--violet mt-5">
+                    Read <span aria-hidden="true">→</span>
+                  </span>
                 </button>
               </Reveal>
             ))}
-            <Reveal className="panel p-6 md:p-8 flex flex-wrap items-center justify-between gap-4" delay={300}>
-              <div>
-                <p className="display-s">Take it offline</p>
-                <p className="muted text-sm mt-1">The full edition as a PDF.</p>
-              </div>
-              <a href={ANVESHAN_PDF} download={pdfName} className="btn btn--solid">
-                Download PDF ↓
-              </a>
-            </Reveal>
+
           </div>
         </div>
+      </section>
+      <section className="section wrap">
+        <SectionHead
+          eyebrow="Download"
+          title="Get Your Copy Now"
+          text={`Dive deep into coding patterns, mathematical concepts, visual designs, and alumni stories. Flip through Anveshan Edition ${ANVESHAN_EDITION} right here, or download the full magazine.`}
+        />
+        <Reveal className="hero-actions">
+          <a href="#read" className="btn btn--solid">
+            Read Online
+          </a>
+          <a href={ANVESHAN_PDF} download={pdfName} className="btn btn--violet">
+            Download PDF
+          </a>
+        </Reveal>
       </section>
     </>
   );

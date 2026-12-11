@@ -11,6 +11,8 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import Station from "@/app/world/Station";
+import PageHero from "@/app/ui/PageHero";
+import SectionHead from "@/app/ui/SectionHead";
 import { useNow } from "@/app/hooks/useNow";
 import { CATEGORY_META, CATEGORY_ORDER, eventYear, formatDate, isUpcoming, sortByDateDesc, type EventCategory, type EventItem } from "@/app/lib/events";
 import { matchesEvent, type EventView } from "@/app/lib/eventFilter";
@@ -24,8 +26,7 @@ function Card({ e, live }: { e: EventItem; live: boolean }) {
     <li>
       <Link
         href={`/events/${e.id}`}
-        className="panel group grid grid-cols-[96px_minmax(0,1fr)] sm:grid-cols-[150px_minmax(0,1fr)] gap-5 p-3 sm:p-4 h-full"
-        data-cursor="Open event"
+        className="panel group grid grid-cols-[96px_minmax(0,1fr)] sm:grid-cols-[150px_minmax(0,1fr)] gap-6 pad h-full"
         style={{ ["--chip" as string]: meta.tone }}
       >
         <div className="relative aspect-[3/4] overflow-hidden">
@@ -37,10 +38,12 @@ function Card({ e, live }: { e: EventItem; live: boolean }) {
             <span className="mono text-[0.68rem] tracking-[0.2em] uppercase text-[var(--muted)]">{meta.short}</span>
             {live && <span className="mono text-[0.68rem] tracking-[0.2em] uppercase text-[var(--warm)]">● Upcoming</span>}
           </div>
-          <h3 className="display-s mt-3 group-hover:text-[var(--cyan)] transition-colors">{e.title}</h3>
+          <h3 className="card-title mt-3">{e.title}</h3>
           <p className="mono text-xs text-[var(--cyan)] mt-2 tracking-[0.1em]">{formatDate(e)}</p>
           <p className="muted text-sm mt-3 line-clamp-2 hidden sm:block">{e.description}</p>
-          <span className="mono mt-auto pt-3 text-[0.68rem] tracking-[0.25em] uppercase text-[var(--faint)] group-hover:text-[var(--cyan)]">Coordinates →</span>
+          <span className="cta mt-auto pt-4">
+            {live && e.registerUrl ? "Details & Register" : "Learn More"} <span aria-hidden="true">→</span>
+          </span>
         </div>
       </Link>
     </li>
@@ -77,18 +80,19 @@ export default function GalaxyPage({ events }: { events: EventItem[] }) {
     <>
       <Station id="galaxy" params={{ cat, q, view }} />
 
-      <section className="wrap pt-[calc(var(--hud-h)+3.5rem)] enter">
-        <p className="kicker">Station 01 · Event Galaxy</p>
-        <h1 className="display-xl mt-6">
-          Event <span className="holo">Galaxy</span>
-        </h1>
-        <p className="lede mt-8 max-w-2xl">
-          {events.length} events in orbit: flagship Aarohan events, workshops, market simulations, hackathons and fun challenges. Each arm of the galaxy is a category.
-        </p>
-      </section>
+      <PageHero
+        eyebrow="Mark your calendar"
+        title={
+          <>
+            Events <span className="holo">Calendar</span>
+          </>
+        }
+        lede={`${events.length} events: Aarohan flagship events, learning workshops, financial events, ideations & hackathons and fun events.`}
+        hint="Hover a poster · click to open it"
+      />
 
       {/* Controls */}
-      <div className="sticky top-[var(--hud-h)] z-10 mt-10">
+      <div className="sticky top-[var(--hud-h)] z-10">
         <div className="wrap">
           <div className="panel p-4 md:p-5 flex flex-col lg:flex-row lg:items-center gap-4" data-ui>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
@@ -128,7 +132,7 @@ export default function GalaxyPage({ events }: { events: EventItem[] }) {
             <div className="only-3d flex gap-2" role="group" aria-label="Galaxy view">
               {(["galaxy", "timeline"] as const).map((v) => (
                 <button key={v} type="button" className="chip" aria-pressed={view === v} onClick={() => update({ view: v })}>
-                  {v === "galaxy" ? "◎ Galaxy" : "⟶ Timeline"}
+                  {v === "galaxy" ? "Galaxy" : "Timeline"}
                 </button>
               ))}
             </div>
@@ -136,31 +140,24 @@ export default function GalaxyPage({ events }: { events: EventItem[] }) {
         </div>
       </div>
 
-      {/* The 3D galaxy fills this space */}
-      <div className="stage only-3d" aria-hidden="true">
-        <p className="wrap mono absolute bottom-10 inset-x-0 text-xs tracking-[0.25em] uppercase text-[var(--faint)]">
-          Hover a poster · click to fly in · scroll for the full list ↓
-        </p>
-      </div>
 
       {/* List */}
-      <section className="wrap pb-10 pt-16" aria-live="polite">
+      <section className="wrap pb-10 pt-12" aria-live="polite">
         <p className="mono text-xs tracking-[0.2em] uppercase text-[var(--muted)]">
-          {results.length} {results.length === 1 ? "event" : "events"} found
+          {results.length} {results.length === 1 ? "event" : "events"}
         </p>
         {results.length === 0 && (
           <div className="panel p-10 mt-8 text-center">
-            <p className="display-s">No signal.</p>
-            <p className="muted mt-3">Nothing matches that search.</p>
+            <p className="card-title">No events match your search.</p>
             <button type="button" className="btn mt-6" onClick={() => (setQ(""), update({ cat: "all", q: "" }))}>
               Reset filters
             </button>
           </div>
         )}
         {upcoming.length > 0 && (
-          <div className="mt-10">
-            <h2 className="kicker text-[var(--warm)]!">Upcoming</h2>
-            <ul className="mt-6 grid md:grid-cols-2 gap-4">
+          <div className="mt-14">
+            <SectionHead eyebrow="Mark your calendar" title="Upcoming Events" />
+            <ul className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
               {upcoming.map((e) => (
                 <Card key={e.id} e={e} live />
               ))}
@@ -168,12 +165,9 @@ export default function GalaxyPage({ events }: { events: EventItem[] }) {
           </div>
         )}
         {years.map((y) => (
-          <div key={y} className="mt-14">
-            <h2 className="flex items-baseline gap-4">
-              <span className="display-l stroke-text">{y}</span>
-              <span className="h-px flex-1 bg-[var(--line)]" />
-            </h2>
-            <ul className="mt-6 grid md:grid-cols-2 gap-4">
+          <div key={y} className="mt-20">
+            <SectionHead eyebrow={`${past.filter((e) => eventYear(e) === y).length} ${past.filter((e) => eventYear(e) === y).length === 1 ? "event" : "events"}`} title={String(y)} />
+            <ul className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
               {past
                 .filter((e) => eventYear(e) === y)
                 .map((e) => (

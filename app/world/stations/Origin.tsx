@@ -9,7 +9,7 @@
  */
 
 import { useMemo, useRef, useState } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useThree, useFrame } from "@react-three/fiber";
 import { AdditiveBlending, DoubleSide, type Group, type Mesh, type ShaderMaterial } from "three";
 import { hoverProps, throughHtml, useLazyTexture, useTextTexture, seeded, PHOTO_TINT } from "../kit";
 import { texUrl } from "../textures";
@@ -93,6 +93,7 @@ function Core() {
   const group = useRef<Group>(null);
   const st = useRef({ from: 0, to: 0, t: 1, last: 0, pulse: 0, assemble: 0 });
   const [shape, setShape] = useState(0);
+  const wide = useThree((t) => t.size.width / t.size.height > 0.9);
   const label = useTextTexture(SHAPES[shape].toUpperCase(), { font: "mono", weight: 500, px: 48, color: "#9ffff3", letterSpacing: 10 });
 
   const next = () => {
@@ -172,7 +173,8 @@ function Core() {
       >
         <sphereGeometry args={[4.6, 16, 16]} />
       </mesh>
-      <mesh position={[0, -5.6, 0]}>
+      {/* the shape's name, hidden on phones where it would sit on the hero text */}
+      <mesh position={[0, -5.6, 0]} visible={wide}>
         <planeGeometry args={[label.aspect * 0.42, 0.42]} />
         <meshBasicMaterial map={label.tex} transparent depthWrite={false} toneMapped={false} />
       </mesh>

@@ -79,11 +79,11 @@ export default function WorldMap({ open, onClose, current }: { open: boolean; on
   const here = current === "closeup" ? "galaxy" : current;
 
   return (
-    <div ref={root} className={`map ${open ? "is-open" : ""}`} role="dialog" aria-modal="true" aria-label="Site map" hidden={!open} data-ui>
+    <div ref={root} className={`map ${open ? "is-open" : ""}`} role="dialog" aria-modal="true" aria-label="Menu" hidden={!open} data-ui>
       <button type="button" className="map-close mono" onClick={onClose}>
         Close <kbd>Esc</kbd>
       </button>
-      <p className="kicker map-kicker">Navigate the ∞</p>
+      <p className="kicker map-kicker">Menu</p>
       <div className="map-figure">
         <svg viewBox={`0 0 ${W} ${H}`} className="map-svg" aria-hidden="true">
           <defs>
@@ -95,7 +95,7 @@ export default function WorldMap({ open, onClose, current }: { open: boolean; on
           </defs>
           <path d={CURVE} className="map-curve" />
         </svg>
-        <nav aria-label="Stations">
+        <nav aria-label="Main navigation">
           {MAP_STATIONS.map((id, i) => {
             const p = pt(STATION_T[id]);
             const info = STATION_INFO[id];
@@ -110,7 +110,7 @@ export default function WorldMap({ open, onClose, current }: { open: boolean; on
               >
                 <span className="map-dot" aria-hidden="true" />
                 <span className="map-label">
-                  <span className="mono map-n">{info.n}</span>
+                  <span className="mono map-n">{String(i + 1).padStart(2, "0")}</span>
                   <span className="map-name">{info.name}</span>
                   <span className="map-blurb">{info.blurb}</span>
                 </span>
@@ -120,6 +120,7 @@ export default function WorldMap({ open, onClose, current }: { open: boolean; on
         </nav>
       </div>
       <div className="map-foot mono">
+        <span className="text-[var(--faint)]">Socials</span>
         {SOCIALS.map((s) => (
           <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" className="link">
             {s.label} ↗

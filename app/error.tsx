@@ -8,19 +8,19 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
   }, [error]);
 
   return (
-    <section className="stage wrap flex flex-col justify-center pt-[var(--hud-h)]">
-      <p className="kicker">System fault</p>
-      <h1 className="display-l mt-6">
+    <section className="hero wrap">
+      <p className="kicker">Something broke</p>
+      <h1 className="display-xl">
         We hit a <span className="holo">division by zero</span>
       </h1>
-      <p className="lede mt-6 max-w-xl">Something went wrong while loading this page. Try again, or head back to Origin.</p>
-      <div className="mt-10 flex flex-wrap gap-3">
+      <p className="lede">An unexpected error occurred while loading this page. Please try again.</p>
+      <div className="hero-actions">
         <button type="button" onClick={reset} className="btn btn--solid">
           Try again
         </button>
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a href="/" className="btn btn--violet">
-          Go to Origin
+          Go home
         </a>
       </div>
     </section>

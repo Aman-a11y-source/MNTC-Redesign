@@ -62,13 +62,15 @@ export default function Hud() {
         <div className="hud-station mono" aria-live="polite">
           {info && (
             <>
-              <span className="hud-station-n">{info.n}</span>
+              <span className="hud-station-n" aria-hidden="true">
+                ∞
+              </span>
               <span>{info.name}</span>
             </>
           )}
         </div>
         <button type="button" className="hud-map-btn mono" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open}>
-          <span className="hud-map-inf" aria-hidden="true">∞</span> Map <kbd>M</kbd>
+          <span className="hud-map-inf" aria-hidden="true">∞</span> Menu <kbd>M</kbd>
         </button>
       </header>
       <div className="hud-foot mono" aria-hidden="true">

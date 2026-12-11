@@ -3,33 +3,51 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useNow } from "@/app/hooks/useNow";
-import { CATEGORY_META, formatDate, getUpcoming, isUpcoming, sortByDateDesc, type EventItem } from "@/app/lib/events";
+import { formatDate, getUpcoming, isUpcoming, sortByDateDesc, type EventItem } from "@/app/lib/events";
+import { ANVESHAN_EDITION, ANVESHAN_PAGES } from "@/app/anveshan/contents";
 
-/** The next upcoming event, or the most recent one, as a "transmission" card. */
+/** "Latest from MNTC": the next upcoming (or most recent) event, and the current Anveshan. */
 export default function Latest({ events }: { events: EventItem[] }) {
   const now = useNow();
-  const e = (now && getUpcoming(events, now)[0]) ?? sortByDateDesc(events)[0];
-  const live = !!now && isUpcoming(e, now);
-  const meta = CATEGORY_META[e.category];
+  const latest = (now && getUpcoming(events, now)[0]) ?? sortByDateDesc(events)[0];
+  const upcoming = !!now && isUpcoming(latest, now);
+  const cards = [
+    {
+      href: `/events/${latest.id}`,
+      image: latest.image,
+      eyebrow: upcoming ? "Upcoming" : "Latest event",
+      title: latest.title,
+      meta: formatDate(latest),
+      cta: upcoming && latest.registerUrl ? "Register" : "View event",
+      violet: false,
+    },
+    {
+      href: "/anveshan#read",
+      image: `${ANVESHAN_PAGES}/page-001.webp`,
+      eyebrow: "Magazine",
+      title: `Anveshan · Edition ${ANVESHAN_EDITION}`,
+      meta: "Our annual technical magazine",
+      cta: "Flip through it",
+      violet: true,
+    },
+  ];
   return (
-    <Link href={`/events/${e.id}`} className="panel group grid md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-0 overflow-hidden" data-cursor="Open event">
-      <div className="relative aspect-[4/5] md:aspect-auto md:min-h-[420px] overflow-hidden">
-        <Image src={e.image} alt="" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover transition-transform duration-[1.2s] group-hover:scale-105" />
-      </div>
-      <div className="p-7 md:p-12 flex flex-col justify-between gap-10">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="chip" aria-pressed="true" style={{ ["--chip" as string]: live ? "var(--warm)" : meta.tone }}>
-            {live ? "● Incoming" : "Last transmission"}
-          </span>
-          <span className="mono text-xs tracking-[0.2em] text-[var(--muted)] uppercase">{meta.short}</span>
-        </div>
-        <div>
-          <p className="mono text-sm text-[var(--cyan)] tracking-[0.15em]">{formatDate(e)}</p>
-          <h3 className="display-m mt-3 group-hover:text-[var(--cyan)] transition-colors">{e.title}</h3>
-          <p className="muted mt-5 line-clamp-3 max-w-xl">{e.description}</p>
-        </div>
-        <span className="mono text-xs tracking-[0.25em] uppercase text-[var(--cyan)]">Open coordinates →</span>
-      </div>
-    </Link>
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {cards.map((c) => (
+        <Link key={c.href} href={c.href} className={`panel ${c.violet ? "panel--violet" : ""} group grid grid-cols-[110px_minmax(0,1fr)] sm:grid-cols-[150px_minmax(0,1fr)] gap-6 pad`}>
+          <div className="relative aspect-[3/4] overflow-hidden">
+            <Image src={c.image} alt="" fill sizes="150px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+          </div>
+          <div className="flex flex-col min-w-0">
+            <p className={`kicker ${c.violet ? "text-[var(--lilac)]!" : ""}`}>{c.eyebrow}</p>
+            <h3 className="card-title mt-4">{c.title}</h3>
+            <p className="muted mt-2">{c.meta}</p>
+            <span className={`cta mt-auto pt-6 ${c.violet ? "cta--violet" : ""}`}>
+              {c.cta} <span aria-hidden="true">→</span>
+            </span>
+          </div>
+        </Link>
+      ))}
+    </div>
   );
 }

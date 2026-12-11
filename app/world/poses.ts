@@ -19,7 +19,11 @@ export const POSES: Record<StationId, Pose> = {
     const z = 16 - p * 150;
     pos.set(Math.sin(p * Math.PI * 3) * 2.5, 1.2 - p * 0.8, z);
     look.set(pos.x * 0.4, 0, z - 18);
-    if (narrow(aspect)) pos.z += 6;
+    if (narrow(aspect)) {
+      pos.z += 6;
+      // phones: lift the scene into the top half, above the hero text
+      look.y -= 6 * Math.max(0, 1 - p * 10);
+    }
   },
   // Event galaxy: a tilted look down at the disc, sinking lower as the visitor reads the list.
   galaxy(p, pos, look, aspect) {

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import Station from "@/app/world/Station";
+import PageHero from "@/app/ui/PageHero";
 import type { TeamGroup, TeamMember } from "@/app/lib/types";
 import { coreRank, formatRole } from "./roles";
 import { DOMAINS, memberDomain, type DomainKey } from "./domains";
@@ -20,7 +21,7 @@ const SOCIAL: { k: keyof TeamMember; label: string; d: string }[] = [
 function Card({ m, faculty, flash }: { m: TeamMember; faculty: boolean; flash: boolean }) {
   const domain = DOMAINS.find((d) => d.key === memberDomain(m.position, faculty))!;
   return (
-    <li id={`m-${keyOf(m)}`} className={`panel p-4 flex gap-4 items-center scroll-mt-40 transition-shadow duration-700 ${flash ? "shadow-[0_0_0_2px_var(--cyan),0_0_40px_rgba(0,255,223,0.35)]" : ""}`}>
+    <li id={`m-${keyOf(m)}`} className={`panel pad flex gap-5 items-center scroll-mt-40 transition-shadow duration-700 ${flash ? "shadow-[0_0_0_2px_var(--cyan),0_0_40px_rgba(0,255,223,0.35)]" : ""}`}>
       <div className="relative w-16 h-16 shrink-0 rounded-full overflow-hidden" style={{ boxShadow: `0 0 0 1px ${domain.color}, 0 0 18px ${domain.color}55` }}>
         <Image src={m.avatar} alt="" fill sizes="64px" className="object-cover" />
       </div>
@@ -104,20 +105,21 @@ export default function Crew({ groups }: { groups: TeamGroup[] }) {
     <>
       <Station id="constellation" params={{ group, q: s, all: searching && all }} />
 
-      <section className="wrap pt-[calc(var(--hud-h)+3.5rem)] enter">
-        <p className="kicker">Station 04 · Constellation</p>
-        <h1 className="display-xl mt-6">
-          The <span className="holo">Crew</span>
-        </h1>
-        <p className="lede mt-8 max-w-2xl">
-          Be it the smallest achievements or the grandest events, meet the dynamic gang behind it all. Every star is a member; lines join each domain to its lead.
-        </p>
-      </section>
+      <PageHero
+        eyebrow="The Family"
+        title={
+          <>
+            Meet The <span className="holo">Family</span>
+          </>
+        }
+        lede="Be it the smallest achievements or the largest accomplishments, it requires the support and dedication of every member of the team. Meet the MNTC family, the dynamic gang behind it all."
+        hint="Hover a photo to see who it is · click to find them below"
+      />
 
-      <div className="sticky top-[var(--hud-h)] z-10 mt-10">
+      <div className="sticky top-[var(--hud-h)] z-10">
         <div className="wrap">
           <div className="panel p-4 md:p-5 flex flex-col lg:flex-row lg:items-center gap-4" data-ui>
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Team year">
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Team groups">
               {tabs.map((g) => (
                 <button key={g.key} type="button" role="tab" className="chip" aria-selected={g.key === group} onClick={() => pick(g.key)}>
                   {g.label}
@@ -125,7 +127,7 @@ export default function Crew({ groups }: { groups: TeamGroup[] }) {
               ))}
               {alumni.length > 0 && (
                 <label className="chip has-[select:focus-visible]:outline-2" aria-selected={current.kind === "alumni"}>
-                  <span className="sr-only">Alumni batch</span>
+                  <span className="sr-only">Alumni batches</span>
                   <select
                     className="bg-transparent outline-none appearance-none pr-1"
                     value={current.kind === "alumni" ? group : ""}
@@ -145,12 +147,12 @@ export default function Crew({ groups }: { groups: TeamGroup[] }) {
             </div>
             <div className="flex flex-wrap items-center gap-3 lg:ml-auto">
               <label className="field lg:w-64 flex-1 min-w-[12rem]">
-                <span className="sr-only">Search members</span>
+                <span className="sr-only">Search members by name or role</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="text-[var(--faint)]">
                   <circle cx="11" cy="11" r="7" />
                   <path d="m20 20-3.5-3.5" />
                 </svg>
-                <input type="search" value={q} placeholder="Search name or role…" onChange={(e) => setQ(e.target.value)} />
+                <input type="search" value={q} placeholder="Search by name or role…" onChange={(e) => setQ(e.target.value)} />
               </label>
               <button type="button" className="chip whitespace-nowrap" aria-pressed={all} onClick={() => setAll((a) => !a)}>
                 All years
@@ -160,24 +162,18 @@ export default function Crew({ groups }: { groups: TeamGroup[] }) {
         </div>
       </div>
 
-      <div className="stage only-3d" aria-hidden="true">
-        <p className="wrap mono absolute bottom-10 inset-x-0 text-xs tracking-[0.25em] uppercase text-[var(--faint)]">
-          Hover a star to see who it is · click to find them below ↓
-        </p>
-      </div>
 
-      <section className="wrap pt-16 pb-10" aria-live="polite">
-        <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <h2 className="display-m">{searching && all ? "All years" : current.label}</h2>
-          <p className="mono text-xs tracking-[0.2em] uppercase text-[var(--muted)]">
-            {found} {found === 1 ? "member" : "members"}
+      <section className="wrap pt-12 pb-10" aria-live="polite">
+        <div className="section-head">
+          <p className="kicker">
+            {found} {found === 1 ? "member" : "members"} found{searching && all ? " across all years" : ` in ${current.label}`}
           </p>
+          <h2 className="display-l">{searching && all ? "All years" : current.label}</h2>
         </div>
         {found === 0 && (
           <div className="panel p-10 mt-8 text-center">
-            <p className="display-s">No star by that name.</p>
-            <p className="muted mt-3">{all ? "Try a different spelling." : "Try searching all years."}</p>
-            {!all && (
+            <p className="card-title">{searching ? "No one matches that search." : "No members found in this group."}</p>
+            {searching && !all && (
               <button type="button" className="btn mt-6" onClick={() => setAll(true)}>
                 Search all years
               </button>
@@ -187,7 +183,7 @@ export default function Crew({ groups }: { groups: TeamGroup[] }) {
         {sections.map((sec) => (
           <div key={sec.key} className="mt-12">
             <h3 className="kicker">{sec.title}</h3>
-            <ul className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {sec.members.map((m) => (
                 <Card key={keyOf(m)} m={m} faculty={sec.faculty} flash={flash === keyOf(m)} />
               ))}

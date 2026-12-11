@@ -158,9 +158,10 @@ function CameraRig({ matrices, onFlight }: { matrices: Record<StationId, Matrix4
 const FOCUS_SHIFT: Partial<Record<StationId, (p: number) => number>> = {
   origin: (p) => 0.2 * Math.max(0, 1 - p * 10),
   galaxy: () => 0.2,
-  library: () => 0.2,
+  library: (p) => 0.2 * Math.max(0, 1 - p * 5),
   constellation: () => 0.2,
   void: () => 0.2,
+  archive: (p) => 0.18 * Math.max(0, 1 - p * 8),
 };
 
 function LensShift() {

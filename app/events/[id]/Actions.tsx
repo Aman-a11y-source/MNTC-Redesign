@@ -32,11 +32,11 @@ export default function Actions({ e }: { e: EventItem }) {
       )}
       {live && (
         <a href={`/events/${e.id}/calendar.ics`} download className="btn">
-          + Add to calendar
+          Add to calendar
         </a>
       )}
       <button type="button" className="btn btn--violet" onClick={share} aria-live="polite">
-        {copied ? "Link copied ✓" : "Share ↗"}
+        {copied ? "Link copied!" : "Share"}
       </button>
     </div>
   );

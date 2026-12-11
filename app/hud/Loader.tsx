@@ -81,7 +81,7 @@ export default function Loader() {
   return (
     <div ref={root} className={`loader ${leaving ? "is-leaving" : ""}`} aria-hidden="true">
       <div className="loader-inner">
-        <p className="kicker">Constructing the universe</p>
+        <p className="kicker">Beyond Infinity</p>
         <svg viewBox="-4 -4 158 108" className="loader-inf">
           <path d={INF} className="loader-inf-base" />
           <path ref={pathRef} d={INF} className="loader-inf-draw" />

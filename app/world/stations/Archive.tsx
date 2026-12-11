@@ -60,7 +60,7 @@ function Solid({ kind, x, color, label }: { kind: "sphere" | "torus" | "tetra"; 
     g.position.y = 0.6 + Math.sin(s.clock.elapsedTime * 0.8 + x) * 0.25;
   });
   return (
-    <group position={[x, 0, -6]}>
+    <group position={[x * 0.75, 2.6, -8]}>
       <group ref={ref}>
         <mesh>
           {kind === "sphere" && <icosahedronGeometry args={[1.3, 2]} />}
