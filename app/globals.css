@@ -342,3 +342,50 @@ body.menu-open {
 /* FAQ accordion: hide the native marker, fade the answer in */
 .faq summary::-webkit-details-marker { display: none; }
 .faq[open] > p { animation: fadeIn 0.35s ease-out; }
+
+/* ───────── Anveshan: orbit of maths glyphs behind the cover, fan of pages ───────── */
+.anv-orbit {
+  position: absolute;
+  inset: -7%;
+  border-radius: 9999px;
+  border: 1px dashed rgba(0, 255, 223, 0.18);
+  animation: anv-spin 60s linear infinite;
+  pointer-events: none;
+}
+.anv-orbit::before {
+  content: "";
+  position: absolute;
+  inset: 9%;
+  border-radius: 9999px;
+  border: 1px solid rgba(124, 58, 237, 0.16);
+}
+.anv-orbit span {
+  position: absolute;
+  font-family: var(--font-sg), system-ui, sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.25rem, 0.9rem + 1.2vw, 2rem);
+  line-height: 1;
+  opacity: 0.75;
+  text-shadow: 0 0 14px currentColor;
+  translate: -50% -50%;
+  /* counter-rotate so the glyphs stay upright while the ring turns */
+  animation: anv-spin 60s linear infinite reverse;
+}
+@keyframes anv-spin { to { rotate: 360deg; } }
+
+.issue-page {
+  transform: rotate(var(--r));
+  box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.9);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.issue-page:hover,
+.issue-page:focus-visible {
+  z-index: 2;
+  transform: rotate(0deg) translateY(-12px) scale(1.12);
+  border-color: rgba(0, 255, 223, 0.6);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.95), 0 0 24px -4px rgba(0, 255, 223, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anv-orbit { animation: none; }
+}
