@@ -34,7 +34,7 @@ export default function AboutPage() {
         hint="Scroll to fly through the years"
       />
 
-      <section className="section wrap grid gap-6 md:grid-cols-3" aria-label="Mission, vision and values">
+      <section className="section wrap grid gap-6 md:grid-cols-3" aria-label="Mission, vision and values" data-dim>
         {VALUES.map((v, i) => (
           <Reveal key={v.title} className="panel pad" delay={i * 90}>
             <span className="display-l block leading-none" style={{ color: v.tone }} aria-hidden="true">
@@ -46,7 +46,7 @@ export default function AboutPage() {
         ))}
       </section>
 
-      <section className="section wrap" aria-labelledby="story">
+      <section className="section wrap" aria-labelledby="story" data-dim>
         <SectionHead id="story" eyebrow="Since 2004" title="About Us" />
         <div className="mt-10 grid gap-8 max-w-4xl">
           {STORY.map((p, i) => (
@@ -57,7 +57,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section wrap" aria-labelledby="timeline">
+      <section className="section wrap" aria-labelledby="timeline" data-dim={0.45}>
         <SectionHead id="timeline" eyebrow="Since 2004" title="Milestones" />
         <ol className="mt-14 relative border-l border-[var(--line-strong)] ml-2">
           {marks.map((m, i) => (
@@ -77,7 +77,7 @@ export default function AboutPage() {
         </ol>
       </section>
 
-      <section className="section wrap grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-10" aria-labelledby="faq">
+      <section className="section wrap grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-10" aria-labelledby="faq" data-dim>
         <SectionHead id="faq" eyebrow="Questions" title="Frequently Asked" />
         <div className="grid gap-3">
           {FAQ.map((f, i) => (

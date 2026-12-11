@@ -91,10 +91,10 @@ function glowTexture() {
 
 const NEBULAE: { t: number; off: [number, number, number]; size: number; color: string; opacity: number }[] = [
   { t: 0.3, off: [150, -110, -260], size: 380, color: "#7c3aed", opacity: 0.32 },
-  { t: 1.6, off: [-220, 90, 200], size: 300, color: "#00ffdf", opacity: 0.14 },
+  { t: 1.6, off: [-220, 90, 200], size: 300, color: "#4c1d95", opacity: 0.3 },
   { t: 2.6, off: [100, -170, 260], size: 420, color: "#4c1d95", opacity: 0.4 },
   { t: 3.6, off: [-160, 150, -220], size: 340, color: "#a78bfa", opacity: 0.18 },
-  { t: 4.9, off: [210, -120, 190], size: 360, color: "#00ffdf", opacity: 0.12 },
+  { t: 4.9, off: [210, -120, 190], size: 360, color: "#00ffdf", opacity: 0.06 },
   { t: 5.7, off: [0, 260, 0], size: 520, color: "#7c3aed", opacity: 0.2 },
 ];
 

@@ -164,6 +164,17 @@ body.lock { overflow: hidden; }
 }
 .group:hover .card-title { color: var(--cyan); }
 
+/* Veil over the 3D scene behind reading sections (opacity set from the page, see Station.tsx). */
+.world-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 30% 50%, rgba(5, 4, 10, 0.9), rgba(5, 4, 10, 0.7));
+  opacity: calc(var(--world-dim, 0) * 0.85);
+  transition: opacity 0.7s var(--ease-io);
+}
+
 /* ───────────────────────── panels ───────────────────────── */
 
 /* Glass HUD panel with corner brackets */

@@ -92,7 +92,7 @@ export default function Reader() {
         }
       />
 
-      <section className="section wrap grid xl:grid-cols-2 gap-x-16 gap-y-16">
+      <section className="section wrap grid xl:grid-cols-2 gap-x-16 gap-y-16" data-dim>
         {BLOCKS.map((b) => (
           <SectionHead key={b.title} eyebrow="Anveshan" title={b.title} text={b.text} />
         ))}
@@ -101,7 +101,7 @@ export default function Reader() {
       {/* Book */}
       <section ref={bookRef} id="read" className="wrap scroll-mt-[var(--hud-h)] pt-10" aria-labelledby="read-title">
         <SectionHead id="read-title" eyebrow="Read Online" title="Flip Through Anveshan" />
-        <div className="only-3d h-[68svh]" aria-hidden="true" />
+        <div className="only-3d h-[68svh]" aria-hidden="true" data-p={0.7} />
         <div className="only-2d mt-12">
           <div className={`mx-auto grid gap-1 ${pages.length > 1 ? "grid-cols-2 max-w-5xl" : "grid-cols-1 max-w-md"}`}>
             {pages.map((p) => (
@@ -130,7 +130,7 @@ export default function Reader() {
       </section>
 
       {/* Contents + featured */}
-      <section className="section wrap pb-0! grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-12">
+      <section data-dim data-p={1} className="section wrap pb-0! grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-12">
         <Reveal>
           <p className="kicker">Contents</p>
           <ol className="mt-6 border-t border-[var(--line)]">
@@ -178,7 +178,7 @@ export default function Reader() {
           </div>
         </div>
       </section>
-      <section className="section wrap">
+      <section className="section wrap" data-dim>
         <SectionHead
           eyebrow="Download"
           title="Get Your Copy Now"

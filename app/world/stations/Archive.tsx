@@ -23,7 +23,6 @@ function Ring({ i, year, notes, total }: { i: number; year: number; notes: strin
   const color = useMemo(() => CYAN.clone().lerp(VIOLET, i / Math.max(1, total - 1)), [i, total]);
   const big = notes.length > 0;
   const label = useTextTexture(String(year), { font: "display", weight: 800, px: 120, color: big ? "#ededf7" : "#6b6890" });
-  const note = useTextTexture(notes.slice(0, 3).join("\n") || " ", { font: "mono", weight: 500, px: 40, color: "#9ffff3", align: "left" });
   const z = ARCHIVE_RINGS_START - i * ARCHIVE_RING_GAP;
   useFrame((s) => {
     if (ref.current) ref.current.rotation.z = s.clock.elapsedTime * (i % 2 ? 0.05 : -0.05);
@@ -39,12 +38,6 @@ function Ring({ i, year, notes, total }: { i: number; year: number; notes: strin
         <planeGeometry args={[label.aspect * (big ? 1.1 : 0.7), big ? 1.1 : 0.7]} />
         <meshBasicMaterial map={label.tex} transparent depthWrite={false} />
       </mesh>
-      {big && (
-        <mesh position={[side * 3.6 + (side > 0 ? -0.2 : 0.2), 2.1 - 0.17 * Math.min(3, notes.length), 0]}>
-          <planeGeometry args={[note.aspect * 0.34 * Math.min(3, notes.length), 0.34 * Math.min(3, notes.length)]} />
-          <meshBasicMaterial map={note.tex} transparent depthWrite={false} />
-        </mesh>
-      )}
     </group>
   );
 }

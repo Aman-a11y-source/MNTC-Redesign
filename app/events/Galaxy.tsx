@@ -142,7 +142,7 @@ export default function GalaxyPage({ events }: { events: EventItem[] }) {
 
 
       {/* List */}
-      <section className="wrap pb-10 pt-12" aria-live="polite">
+      <section className="wrap pb-10 pt-12" aria-live="polite" data-dim>
         <p className="mono text-xs tracking-[0.2em] uppercase text-[var(--muted)]">
           {results.length} {results.length === 1 ? "event" : "events"}
         </p>

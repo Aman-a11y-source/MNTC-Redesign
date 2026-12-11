@@ -163,7 +163,7 @@ export default function Crew({ groups }: { groups: TeamGroup[] }) {
       </div>
 
 
-      <section className="wrap pt-12 pb-10" aria-live="polite">
+      <section className="wrap pt-12 pb-10" aria-live="polite" data-dim>
         <div className="section-head">
           <p className="kicker">
             {found} {found === 1 ? "member" : "members"} found{searching && all ? " across all years" : ` in ${current.label}`}

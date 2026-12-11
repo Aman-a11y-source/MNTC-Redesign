@@ -71,7 +71,7 @@ export default function HomePage() {
         </dl>
       </section>
 
-      <section className="section wrap">
+      <section className="section wrap" data-dim>
         <SectionHead
           eyebrow="About The Club"
           title="Who are We?"
@@ -84,7 +84,7 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      <section className="section wrap pt-0!">
+      <section className="section wrap pt-0!" data-dim>
         <SectionHead
           eyebrow="The Family"
           title="Meet the people making it happen"
@@ -99,7 +99,7 @@ export default function HomePage() {
 
       {/* The three pillars: the matching 3D monoliths fly past beside each one. */}
       {PILLARS.map((p, i) => (
-        <section key={p.word} className={`stage wrap flex items-center ${i % 2 ? "justify-start" : "justify-end"}`}>
+        <section key={p.word} data-p={[0.27, 0.4, 0.53][i]} className={`stage wrap flex items-center ${i % 2 ? "justify-start" : "justify-end"}`}>
           <Reveal className="panel pad max-w-xl">
             <p className="display-l stroke-text">{p.word}</p>
             <h2 className="display-m mt-6">{p.title}</h2>
@@ -108,20 +108,20 @@ export default function HomePage() {
         </section>
       ))}
 
-      <section className="section wrap">
+      <section className="section wrap" data-dim>
         <SectionHead eyebrow="What’s new" title="Latest from MNTC" />
         <Reveal className="mt-12">
           <Latest events={eventsList} />
         </Reveal>
       </section>
 
-      <section className="section wrap pt-0!">
+      <section className="section wrap pt-0!" data-dim>
         <SectionHead eyebrow="Our Brand" title="Major Club Events" />
         <Featured events={featured} />
       </section>
 
       {/* The gallery photos spiral around the camera here in 3D. */}
-      <section className="section wrap min-h-[150svh]">
+      <section className="section wrap min-h-[150svh]" data-p={0.8}>
         <SectionHead
           eyebrow="Memories"
           title="Club Gallery"

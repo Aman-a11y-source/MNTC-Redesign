@@ -10,7 +10,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { useThree, useFrame } from "@react-three/fiber";
-import { AdditiveBlending, DoubleSide, type Group, type Mesh, type ShaderMaterial } from "three";
+import { AdditiveBlending, DoubleSide, type Group, type Mesh, type MeshBasicMaterial, type ShaderMaterial } from "three";
 import { hoverProps, throughHtml, useLazyTexture, useTextTexture, seeded, PHOTO_TINT } from "../kit";
 import { texUrl } from "../textures";
 import { world } from "../store";
@@ -243,6 +243,7 @@ function MonolithEdges({ color }: { color: string }) {
 function Photo({ src, i, total }: { src: string; i: number; total: number }) {
   const tex = useLazyTexture(texUrl(src));
   const ref = useRef<Mesh>(null);
+  const mat = useRef<MeshBasicMaterial>(null);
   const [over, setOver] = useState(false);
   const a = (i / total) * Math.PI * 4;
   const z = -94 - (i / total) * 42;
@@ -254,6 +255,11 @@ function Photo({ src, i, total }: { src: string; i: number; total: number }) {
     const s = over ? 1.18 : 1;
     m.scale.x += (s - m.scale.x) * k;
     m.scale.y += (s - m.scale.y) * k;
+    // The spiral only appears as the camera reaches the gallery, so it never sits behind
+    // the text sections further up the page.
+    const show = Math.min(1, Math.max(0, (world.scroll - 0.7) / 0.06));
+    if (mat.current) mat.current.opacity = (tex ? 0.92 : 0.5) * show;
+    m.visible = show > 0.01;
   });
   const aspect = tex?.image ? (tex.image as HTMLImageElement).width / (tex.image as HTMLImageElement).height : 1.5;
   return (
@@ -269,7 +275,7 @@ function Photo({ src, i, total }: { src: string; i: number; total: number }) {
       {...hoverProps("Open photo", setOver)}
     >
       <planeGeometry args={[2.6 * aspect, 2.6]} />
-      <meshBasicMaterial key={tex ? "tex" : "none"} map={tex} color={tex ? PHOTO_TINT : "#1a1830"} side={DoubleSide} toneMapped={false} transparent opacity={tex ? 0.92 : 0.5} />
+      <meshBasicMaterial ref={mat} key={tex ? "tex" : "none"} map={tex} color={tex ? PHOTO_TINT : "#1a1830"} side={DoubleSide} toneMapped={false} transparent opacity={0} />
     </mesh>
   );
 }

@@ -57,6 +57,8 @@ export default function WorldMount() {
           <World />
         </Guard>
       )}
+      {/* dims the 3D scene behind reading sections (see data-dim in Station.tsx) */}
+      <div className="world-dim only-3d" aria-hidden="true" />
     </>
   );
 }

@@ -86,7 +86,7 @@ export default async function EventPage({ params }: Params) {
         </div>
       </section>
 
-      <nav aria-label="More events" className="wrap grid sm:grid-cols-2 gap-4">
+      <nav aria-label="More events" className="wrap grid sm:grid-cols-2 gap-4" data-p={0.6} data-dim>
         {prev && (
           <Link href={`/events/${prev.id}`} className="panel pad group">
             <span className="cta">← Previous event</span>
@@ -102,7 +102,7 @@ export default async function EventPage({ params }: Params) {
       </nav>
 
       {related.length > 0 && (
-        <section className="section wrap" aria-labelledby="related">
+        <section className="section wrap" aria-labelledby="related" data-p={1} data-dim>
           <SectionHead id="related" eyebrow="More events" title="You may also like" />
           <ul className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4">
             {related.map((r, i) => (
