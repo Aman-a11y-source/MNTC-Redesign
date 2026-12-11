@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense, useMemo } from "react";
+import React, { Suspense, useMemo, useState } from "react";
 import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import ScrollReveal from "@/app/components/ScrollReveal";
@@ -85,8 +85,9 @@ function EventsBrowser({ events }: { events: EventItem[] }) {
   const now = useNow();
 
   const cat = (params.get("cat") as EventCategory | null) ?? null;
-  const activeCat = cat && CATEGORY_META[cat] ? cat : null;
-  const query = params.get("q") ?? "";
+  const activeCat = cat && Object.hasOwn(CATEGORY_META, cat) ? cat : null;
+  // The box keeps its own text (so fast typing never loses a letter); the URL follows it.
+  const [query, setQuery] = useState(() => params.get("q") ?? "");
 
   const setParam = (key: string, value: string | null) => {
     const next = new URLSearchParams(params.toString());
@@ -150,7 +151,10 @@ function EventsBrowser({ events }: { events: EventItem[] }) {
           <input
             type="search"
             value={query}
-            onChange={(e) => setParam("q", e.target.value || null)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setParam("q", e.target.value || null);
+            }}
             placeholder="Search events…"
             className="w-full rounded-full bg-[#0e0d19]/80 border border-white/10 focus:border-[#00FFDF]/60 outline-none pl-12 pr-5 py-3 text-base sm:text-lg text-white placeholder:text-gray-500 transition-colors"
           />
@@ -191,7 +195,10 @@ function EventsBrowser({ events }: { events: EventItem[] }) {
           <p className="body-copy text-gray-400">No events match your search.</p>
           <button
             type="button"
-            onClick={() => router.replace(pathname, { scroll: false })}
+            onClick={() => {
+              setQuery("");
+              router.replace(pathname, { scroll: false });
+            }}
             className="mt-6 btn-neon tone-cyan cursor-target"
           >
             Clear filters

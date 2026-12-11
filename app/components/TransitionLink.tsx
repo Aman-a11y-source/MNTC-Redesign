@@ -18,6 +18,28 @@ export const OPEN_MS = 650;  // curtains slide OUT
 
 let navigating = false;
 
+/**
+ * Scroll to #id once it exists on the page (respects its scroll-margin), then keep it in
+ * place for a moment while images and fonts above it finish loading and shift the layout.
+ */
+function scrollToHash(id: string, smooth: boolean) {
+  const started = performance.now();
+  let settledChecks = 0;
+  const tick = () => {
+    const el = document.getElementById(id);
+    if (!el) {
+      if (performance.now() - started < 4000) requestAnimationFrame(tick);
+      return;
+    }
+    const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    const off = el.getBoundingClientRect().top - margin;
+    if (Math.abs(off) > 2) el.scrollIntoView({ block: "start", behavior: smooth && settledChecks === 0 ? "smooth" : "auto" });
+    // re-check a few times: content above the target may still be growing
+    if (settledChecks++ < 10) window.setTimeout(tick, smooth && settledChecks === 1 ? 700 : 250);
+  };
+  requestAnimationFrame(tick);
+}
+
 type Props = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
   href: string;
   onBeforeNavigate?: () => void;
@@ -40,14 +62,28 @@ export default function TransitionLink({ href, children, onBeforeNavigate, onCli
 
     onBeforeNavigate?.();
 
-    const target = href.split("#")[0] || pathname;
+    const [path, hash = ""] = href.split("#");
+    const target = path || pathname;
     if (normalize(pathname) === normalize(target)) {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      if (hash) {
+        window.history.pushState(null, "", `#${hash}`);
+        scrollToHash(hash, !prefersReducedMotion());
+      } else {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      }
       return;
     }
 
-    if (prefersReducedMotion()) return; // plain <Link> navigation
+    if (prefersReducedMotion()) {
+      // no animation; still take care of #section links ourselves (see scrollToHash)
+      if (hash) {
+        e.preventDefault();
+        router.push(href, { scroll: false });
+        scrollToHash(hash, false);
+      }
+      return; // otherwise plain <Link> navigation
+    }
 
     e.preventDefault();
     if (navigating) return;
@@ -56,7 +92,14 @@ export default function TransitionLink({ href, children, onBeforeNavigate, onCli
     router.prefetch(href);
     window.dispatchEvent(new CustomEvent("pt:close"));
     window.setTimeout(() => {
-      router.push(href);
+      if (hash) {
+        // Next's own hash scroll runs before the new page has settled and lands too far down;
+        // scroll ourselves once the section is there.
+        router.push(href, { scroll: false });
+        scrollToHash(hash, false);
+      } else {
+        router.push(href);
+      }
       navigating = false;
     }, CLOSE_MS + HOLD_MS);
   };

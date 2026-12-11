@@ -12,9 +12,27 @@ const nextDay = (iso: string) => {
   d.setUTCDate(d.getUTCDate() + 1);
   return d.toISOString().slice(0, 10);
 };
-// RFC 5545 text escaping + 75-octet line folding (approximated by characters)
-const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
-const fold = (line: string) => line.match(/.{1,73}/g)!.join("\r\n ");
+// RFC 5545 text escaping + line folding at 75 octets (UTF-8), continuation lines start with a space
+const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+const utf8 = new TextEncoder();
+function fold(line: string) {
+  const out: string[] = [];
+  let cur = "";
+  let bytes = 0;
+  for (const ch of line) {
+    const n = utf8.encode(ch).length;
+    const limit = out.length === 0 ? 75 : 74; // continuation lines lose one octet to the leading space
+    if (bytes + n > limit) {
+      out.push(cur);
+      cur = "";
+      bytes = 0;
+    }
+    cur += ch;
+    bytes += n;
+  }
+  out.push(cur);
+  return out.join("\r\n ");
+}
 
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const event = getEvent((await params).id);
