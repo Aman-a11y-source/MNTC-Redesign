@@ -47,7 +47,7 @@ export default function TextMarqueeBelt({
       `}</style>
 
       <div
-        className="w-full relative overflow-hidden py-3 my-6 border-t border-b border-white/[0.03] bg-[#0c0b15]/40 select-none pointer-events-none"
+        className="w-full relative overflow-hidden py-2 my-2 sm:py-3 sm:my-5 border-t border-b border-white/[0.03] bg-[#0c0b15]/40 select-none pointer-events-none"
         aria-hidden="true"
       >
         <div
@@ -55,7 +55,7 @@ export default function TextMarqueeBelt({
           style={{
             animationDuration: `${dur}s`,
             fontSize: size,
-            fontFamily: "'Space Grotesk', sans-serif",
+            fontFamily: "var(--font-sg), system-ui, sans-serif",
             fontWeight: 800,
             letterSpacing: "0.05em",
             textTransform: "uppercase",

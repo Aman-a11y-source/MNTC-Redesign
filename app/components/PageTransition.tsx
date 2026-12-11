@@ -13,8 +13,8 @@
  */
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { CLOSE_MS, HOLD_MS, OPEN_MS } from "./TransitionLink";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { CLOSE_MS, OPEN_MS } from "./TransitionLink";
 
 type Phase = "idle" | "closing" | "closed" | "opening";
 
@@ -27,10 +27,10 @@ export default function PageTransition() {
   const phaseRef    = useRef<Phase>("idle");
   const [phase, _setPhase] = useState<Phase>("idle");
 
-  const setPhase = (p: Phase) => {
+  const setPhase = useCallback((p: Phase) => {
     phaseRef.current = p;
     _setPhase(p);
-  };
+  }, []);
 
   useEffect(() => {
     const onClose = () => {
@@ -39,7 +39,7 @@ export default function PageTransition() {
     };
     window.addEventListener("pt:close", onClose);
     return () => window.removeEventListener("pt:close", onClose);
-  }, []);
+  }, [setPhase]);
 
   useEffect(() => {
     if (firstRender.current) { firstRender.current = false; return; }
@@ -50,7 +50,7 @@ export default function PageTransition() {
     });
 
     return () => cancelAnimationFrame(raf);
-  }, [pathname]);
+  }, [pathname, setPhase]);
 
   const atCenter  = phase === "closing" || phase === "closed";
   const leftX     = atCenter ? "0%"    : "-101%";
@@ -92,7 +92,7 @@ export default function PageTransition() {
         }
 
         .pt-bar {
-          font-family: 'Space Grotesk', sans-serif;
+          font-family: var(--font-sg), system-ui, sans-serif;
           font-weight: 900;
           font-size: 3.2rem;
           color: #00FFDF;
@@ -110,7 +110,7 @@ export default function PageTransition() {
         }
 
         .pt-text {
-          font-family: 'Space Grotesk', sans-serif;
+          font-family: var(--font-sg), system-ui, sans-serif;
           font-weight: 900;
           font-size: 3rem;
           color: #ffffff;
@@ -154,7 +154,7 @@ export default function PageTransition() {
           background: BG,
           transform: `translateX(${leftX})`,
           transition: trans,
-          boxShadow: "6px 0 32px 0 rgba(0,255,223,0.10)",
+          boxShadow: isMoving ? "6px 0 32px 0 rgba(0,255,223,0.10)" : "none",
         }}
       />
 
@@ -167,7 +167,7 @@ export default function PageTransition() {
           background: BG,
           transform: `translateX(${rightX})`,
           transition: trans,
-          boxShadow: "-6px 0 32px 0 rgba(124,58,237,0.10)",
+          boxShadow: isMoving ? "-6px 0 32px 0 rgba(124,58,237,0.10)" : "none",
         }}
       />
 

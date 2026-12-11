@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useCallback, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useCallback } from 'react';
 import { useGesture } from '@use-gesture/react';
 import './DomeGallery.css';
 
@@ -197,12 +197,12 @@ export default function DomeGallery({
 
   const items = useMemo(() => buildItems(images, segments), [images, segments]);
 
-  const applyTransform = (xDeg: number, yDeg: number) => {
+  const applyTransform = useCallback((xDeg: number, yDeg: number) => {
     const el = sphereRef.current;
     if (el) {
       el.style.transform = `translateZ(calc(var(--radius) * -1)) rotateX(${xDeg}deg) rotateY(${yDeg}deg)`;
     }
-  };
+  }, []);
 
   const lockedRadiusRef = useRef<number | null>(null);
 
@@ -293,7 +293,7 @@ export default function DomeGallery({
 
   useEffect(() => {
     applyTransform(rotationRef.current.x, rotationRef.current.y);
-  }, []);
+  }, [applyTransform]);
 
   const stopInertia = useCallback(() => {
     if (inertiaRAF.current) {
@@ -332,7 +332,7 @@ export default function DomeGallery({
       stopInertia();
       inertiaRAF.current = requestAnimationFrame(step);
     },
-    [dragDampening, maxVerticalRotationDeg, stopInertia]
+    [dragDampening, maxVerticalRotationDeg, stopInertia, applyTransform]
   );
 
   useGesture(
@@ -367,7 +367,7 @@ export default function DomeGallery({
         }
         if (last) {
           draggingRef.current = false;
-          let [vMagX, vMagY] = velocity;
+          const [vMagX, vMagY] = velocity;
           const [dirX, dirY] = direction;
           let vx = vMagX * dirX;
           let vy = vMagY * dirY;
@@ -642,15 +642,15 @@ export default function DomeGallery({
       ref={rootRef}
       className="sphere-root"
       style={{
-        ['--segments-x' as any]: segments,
-        ['--segments-y' as any]: segments,
-        ['--overlay-blur-color' as any]: overlayBlurColor,
-        ['--tile-radius' as any]: imageBorderRadius,
-        ['--enlarge-radius' as any]: openedImageBorderRadius,
-        ['--image-filter' as any]: grayscale ? 'grayscale(1)' : 'none'
-      }}
+        '--segments-x': segments,
+        '--segments-y': segments,
+        '--overlay-blur-color': overlayBlurColor,
+        '--tile-radius': imageBorderRadius,
+        '--enlarge-radius': openedImageBorderRadius,
+        '--image-filter': grayscale ? 'grayscale(1)' : 'none'
+      } as React.CSSProperties}
     >
-      <main ref={mainRef} className="sphere-main">
+      <div ref={mainRef} className="sphere-main">
         <div className="stage">
           <div ref={sphereRef} className="sphere">
             {items.map((it, i) => (
@@ -663,11 +663,11 @@ export default function DomeGallery({
                 data-size-x={it.sizeX}
                 data-size-y={it.sizeY}
                 style={{
-                  ['--offset-x' as any]: it.x,
-                  ['--offset-y' as any]: it.y,
-                  ['--item-size-x' as any]: it.sizeX,
-                  ['--item-size-y' as any]: it.sizeY
-                }}
+                  '--offset-x': it.x,
+                  '--offset-y': it.y,
+                  '--item-size-x': it.sizeX,
+                  '--item-size-y': it.sizeY
+                } as React.CSSProperties}
               >
                 <div
                   className="item__image"
@@ -677,7 +677,8 @@ export default function DomeGallery({
                   onClick={onTileClick}
                   onPointerUp={onTilePointerUp}
                 >
-                  <img src={it.src} draggable={false} alt={it.alt} />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={it.src} draggable={false} alt={it.alt} loading="lazy" decoding="async" />
                 </div>
               </div>
             ))}
@@ -693,7 +694,7 @@ export default function DomeGallery({
           <div ref={scrimRef} className="scrim" />
           <div ref={frameRef} className="frame" />
         </div>
-      </main>
+      </div>
     </div>
   );
 }

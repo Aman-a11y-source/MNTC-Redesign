@@ -2,58 +2,68 @@
 
 /**
  * TransitionLink
- * Intercepts navigation to run the close-curtain animation before pushing the new page route.
- * timings are synchronized to let the logo reveal completely, pause for readability, and then open.
+ * Internal link that plays the curtain animation (PageTransition) before navigating.
+ * Falls back to normal <Link> behaviour for modified clicks (new tab / window),
+ * external URLs and users who prefer reduced motion.
  */
 
+import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import React from "react";
+import { prefersReducedMotion } from "../hooks/useMediaQuery";
 
-export const CLOSE_MS = 650;  // curtains slide IN (0.65s)
-export const HOLD_MS  = 950;  // hold for logo reveal & pause (0.95s)
-export const OPEN_MS  = 650;  // curtains slide OUT (0.65s)
+export const CLOSE_MS = 650; // curtains slide IN
+export const HOLD_MS = 950;  // logo reveal + pause
+export const OPEN_MS = 650;  // curtains slide OUT
 
-interface Props {
+let navigating = false;
+
+type Props = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
   href: string;
-  children: React.ReactNode;
-  className?: string;
-  "aria-label"?: string;
-  "data-index"?: number | string;
   onBeforeNavigate?: () => void;
-  style?: React.CSSProperties;
-}
+  "data-index"?: number | string;
+};
 
-export default function TransitionLink({
-  href,
-  children,
-  onBeforeNavigate,
-  ...rest
-}: Props) {
+const normalize = (p: string) => (p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p) || "/";
+
+export default function TransitionLink({ href, children, onBeforeNavigate, onClick, ...rest }: Props) {
   const router = useRouter();
   const pathname = usePathname();
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
+    onClick?.(e);
+    if (e.defaultPrevented) return;
+
+    // Let the browser handle new-tab / new-window / download clicks.
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (/^(https?:|mailto:|tel:)/.test(href) || rest.target === "_blank") return;
 
     onBeforeNavigate?.();
 
-    const normCurrent = pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
-    const normTarget = href.endsWith("/") ? href.slice(0, -1) : href;
-    
-    if ((normCurrent || "/") === (normTarget || "/")) {
+    const target = href.split("#")[0] || pathname;
+    if (normalize(pathname) === normalize(target)) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
       return;
     }
 
-    window.dispatchEvent(new CustomEvent("pt:close"));
+    if (prefersReducedMotion()) return; // plain <Link> navigation
 
-    setTimeout(() => {
+    e.preventDefault();
+    if (navigating) return;
+    navigating = true;
+
+    router.prefetch(href);
+    window.dispatchEvent(new CustomEvent("pt:close"));
+    window.setTimeout(() => {
       router.push(href);
+      navigating = false;
     }, CLOSE_MS + HOLD_MS);
   };
 
   return (
-    <a href={href} onClick={handleClick} {...rest}>
+    <Link href={href} onClick={handleClick} {...rest}>
       {children}
-    </a>
+    </Link>
   );
 }
