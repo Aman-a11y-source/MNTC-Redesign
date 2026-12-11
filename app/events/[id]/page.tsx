@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import React from "react";
-import { getAdjacent, getRelated, formatDate, CATEGORY_META, type EventItem } from "@/app/lib/events";
+import Station from "@/app/world/Station";
+import Reveal from "@/app/ui/Reveal";
+import { CATEGORY_META, formatDate, getAdjacent, getRelated } from "@/app/lib/events";
 import { eventsList, getEvent } from "../eventsData";
-import EventActions from "../EventActions";
-import ScrollReveal from "@/app/components/ScrollReveal";
-import TransitionLink from "@/app/components/TransitionLink";
+import Actions from "./Actions";
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -27,123 +27,103 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
-export default async function EventDetailPage({ params }: Params) {
-  const event = getEvent((await params).id);
-  if (!event) notFound();
-
-  const meta = CATEGORY_META[event.category];
+export default async function EventPage({ params }: Params) {
+  const e = getEvent((await params).id);
+  if (!e) notFound();
+  const meta = CATEGORY_META[e.category];
+  const { prev, next } = getAdjacent(eventsList, e.id);
+  const related = getRelated(eventsList, e.id, 3);
+  const facts = [
+    { k: "Date", v: formatDate(e) },
+    e.time && { k: "Time", v: e.time },
+    e.venue && { k: "Venue", v: e.venue },
+    { k: "Category", v: meta.heading },
+  ].filter(Boolean) as { k: string; v: string }[];
 
   return (
-    <div className="page-shell">
-      <div className="ambient-blob ambient-blob--purple ambient-blob--pulse top-20 right-10 w-96 h-96" />
-      <div className="ambient-blob ambient-blob--cyan bottom-20 left-10 w-96 h-96" />
+    <>
+      <Station id="closeup" params={{ id: e.id }} />
 
-      <div className="container-site pt-8 md:pt-12">
-        <TransitionLink
-          href="/events"
-          className="inline-flex items-center gap-2 text-lg sm:text-xl font-bold tracking-wider text-gray-400 hover:text-[#00FFDF] transition-colors duration-300 mb-8 cursor-target group"
-        >
-          <span aria-hidden="true" className="text-2xl transition-transform group-hover:-translate-x-1">&larr;</span>
-          <span>Back to Events</span>
-        </TransitionLink>
-
-        <div className="mb-10">
-          <ScrollReveal as="h1" baseRotation={2} blurStrength={6} textClassName="page-title">
-            {event.title}
-          </ScrollReveal>
+      <section className="wrap pt-[calc(var(--hud-h)+2rem)] min-h-svh grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-10 items-center pb-16">
+        {/* left: the 3D poster floats here; the 2D world shows the image */}
+        <div className="lg:min-h-[70svh] flex items-center justify-center">
+          <div className="only-2d relative w-full max-w-md aspect-[3/4] panel overflow-hidden">
+            <Image src={e.image} alt={`${e.title} poster`} fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" priority />
+          </div>
+          <div className="only-3d h-[46svh] lg:hidden" aria-hidden="true" />
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-10 lg:gap-14 items-start">
-          {/* Poster */}
-          <div className="w-full lg:w-1/2 flex justify-center">
-            <div className="relative w-full max-w-md aspect-[3/4] rounded-3xl border-2 border-[#00FFDF] p-2 bg-[#0c0b14] shadow-[0_0_35px_rgba(0,255,223,0.25)] group overflow-hidden">
-              <div className="relative w-full h-full rounded-2xl overflow-hidden bg-black/50">
-                <Image
-                  fill
-                  src={event.image}
-                  alt={`${event.title} poster`}
-                  className="object-contain transition-transform duration-700 group-hover:scale-105"
-                  preload
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Details */}
-          <div className="w-full lg:w-1/2 flex flex-col">
-            <span className="eyebrow self-start mb-4" style={{ "--tone": meta.tone } as React.CSSProperties}>
-              {event.category}
+        <div className="enter" style={{ ["--chip" as string]: meta.tone }}>
+          <Link href="/events" className="mono text-xs tracking-[0.25em] uppercase text-[var(--muted)] hover:text-[var(--cyan)]">
+            ← Event Galaxy
+          </Link>
+          <div className="mt-8 flex items-center gap-3">
+            <span className="chip" aria-pressed="true">
+              {meta.short}
             </span>
-
-            <dl className="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-x-6 gap-y-2 mb-8 text-lg sm:text-xl">
-              <dt className="text-gray-400 uppercase tracking-widest text-sm sm:text-base self-center">Date</dt>
-              <dd className="font-bold text-[#00FFDF]">{formatDate(event)}</dd>
-              {event.time && (
-                <>
-                  <dt className="text-gray-400 uppercase tracking-widest text-sm sm:text-base self-center">Time</dt>
-                  <dd className="font-bold text-white">{event.time}</dd>
-                </>
-              )}
-              <dt className="text-gray-400 uppercase tracking-widest text-sm sm:text-base self-center">Venue</dt>
-              <dd className="font-bold text-white">{event.venue ?? "NIT Durgapur"}</dd>
-            </dl>
-
-            <div className="body-copy whitespace-pre-line mb-10">{event.description}</div>
-
-            <EventActions event={event} />
+            <span className="mono text-xs tracking-[0.2em] uppercase text-[var(--faint)]">{meta.eyebrow}</span>
           </div>
-        </div>
-
-        <EventFooterNav event={event} />
-      </div>
-    </div>
-  );
-}
-
-function MiniCard({ e, label }: { e: EventItem; label?: string }) {
-  return (
-    <TransitionLink
-      href={`/events/${e.id}`}
-      className="glass-panel group flex items-center gap-4 p-4 border border-white/5 hover:border-[#00FFDF]/40 transition-all duration-300 hover:-translate-y-1 cursor-target"
-    >
-      <div className="relative w-20 h-20 flex-shrink-0 overflow-hidden rounded-xl border border-white/10">
-        <Image fill src={e.image} alt="" sizes="80px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-      </div>
-      <div className="min-w-0">
-        {label && <p className="text-xs sm:text-sm uppercase tracking-widest text-gray-400 mb-1">{label}</p>}
-        <p className="text-lg sm:text-xl font-bold text-white line-clamp-1 group-hover:text-[#00FFDF] transition-colors">{e.title}</p>
-        <p className="text-sm text-[#00FFDF]">{formatDate(e)}</p>
-      </div>
-    </TransitionLink>
-  );
-}
-
-function EventFooterNav({ event }: { event: EventItem }) {
-    const { prev, next } = getAdjacent(eventsList, event.id);
-  const related = getRelated(eventsList, event.id, 3);
-  return (
-    <div className="mt-20 md:mt-28 flex flex-col gap-14">
-      {(prev || next) && (
-        <nav aria-label="More events" className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {prev ? <MiniCard e={prev} label="← Previous event" /> : <span />}
-          {next && (
-            <div className="md:text-right">
-              <MiniCard e={next} label="Next event →" />
-            </div>
-          )}
-        </nav>
-      )}
-      {related.length > 0 && (
-        <section aria-labelledby="related">
-          <h2 id="related" className="section-title mb-6 text-center md:text-left">You may also like</h2>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            {related.map((r) => (
-              <MiniCard key={r.id} e={r} label={r.category} />
+          <h1 className="display-l mt-6">{e.title}</h1>
+          <dl className="mt-8 grid sm:grid-cols-2 gap-px bg-[var(--line)] border border-[var(--line)]">
+            {facts.map((f) => (
+              <div key={f.k} className="bg-[var(--ink)]/80 backdrop-blur px-5 py-4">
+                <dt className="mono text-[0.68rem] tracking-[0.22em] uppercase text-[var(--faint)]">{f.k}</dt>
+                <dd className="mt-1 font-semibold">{f.v}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="panel p-6 md:p-8 mt-6">
+            {e.description.split("\n").map((para, i) => (
+              <p key={i} className={`muted ${i ? "mt-4" : ""}`}>
+                {para}
+              </p>
             ))}
           </div>
+          <div className="mt-8">
+            <Actions e={e} />
+          </div>
+        </div>
+      </section>
+
+      <nav aria-label="More events" className="wrap grid sm:grid-cols-2 gap-4">
+        {prev && (
+          <Link href={`/events/${prev.id}`} className="panel p-6 group" data-cursor="Previous event">
+            <span className="mono text-xs tracking-[0.25em] uppercase text-[var(--faint)]">← Previous</span>
+            <span className="display-s block mt-3 group-hover:text-[var(--cyan)] transition-colors">{prev.title}</span>
+          </Link>
+        )}
+        {next && (
+          <Link href={`/events/${next.id}`} className="panel p-6 group sm:text-right sm:col-start-2" data-cursor="Next event">
+            <span className="mono text-xs tracking-[0.25em] uppercase text-[var(--faint)]">Next →</span>
+            <span className="display-s block mt-3 group-hover:text-[var(--cyan)] transition-colors">{next.title}</span>
+          </Link>
+        )}
+      </nav>
+
+      {related.length > 0 && (
+        <section className="section wrap" aria-labelledby="related">
+          <Reveal>
+            <h2 id="related" className="kicker">
+              Nearby in the galaxy
+            </h2>
+          </Reveal>
+          <ul className="mt-8 grid sm:grid-cols-3 gap-4">
+            {related.map((r, i) => (
+              <Reveal as="li" key={r.id} delay={i * 80}>
+                <Link href={`/events/${r.id}`} className="panel block group overflow-hidden" data-cursor="Open event">
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <Image src={r.image} alt="" fill sizes="(min-width: 640px) 30vw, 90vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                  </div>
+                  <div className="p-5">
+                    <p className="mono text-xs text-[var(--cyan)] tracking-[0.1em]">{formatDate(r)}</p>
+                    <p className="display-s mt-2 group-hover:text-[var(--cyan)] transition-colors">{r.title}</p>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
         </section>
       )}
-    </div>
+    </>
   );
 }

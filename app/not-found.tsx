@@ -1,36 +1,42 @@
 import type { Metadata } from "next";
-import TransitionLink from "./components/TransitionLink";
-import Magnetic from "./components/Magnetic";
-import NotFoundRiddle from "./components/NotFoundRiddle";
+import Link from "next/link";
+import Station from "./world/Station";
 
-export const metadata: Metadata = { title: "Page not found" };
+export const metadata: Metadata = { title: "Lost in the void" };
+
+const WAYS = [
+  { href: "/", label: "Origin" },
+  { href: "/events", label: "Event Galaxy" },
+  { href: "/anveshan", label: "Library" },
+  { href: "/about", label: "Archive" },
+  { href: "/team", label: "Constellation" },
+];
 
 export default function NotFound() {
   return (
-    <div className="page-shell flex items-center">
-      <div className="ambient-blob ambient-blob--purple ambient-blob--pulse top-1/4 left-1/4 w-96 h-96" />
-      <div className="ambient-blob ambient-blob--cyan bottom-1/4 right-1/4 w-96 h-96" />
-
-      <div className="container-site section-y flex flex-col items-center text-center gap-8">
-        <div aria-hidden="true" className="font-black leading-none text-[clamp(6rem,22vw,14rem)] tracking-tighter">
-          <span className="text-[#00FFDF] neon-glow-cyan">4</span>
-          <span className="text-white/90">0</span>
-          <span className="text-[#7C3AED] neon-glow-purple">4</span>
+    <>
+      <Station id="void" />
+      <section className="stage wrap flex flex-col justify-end pb-[12svh] pt-[calc(var(--hud-h)+3rem)]">
+        <div className="enter">
+          <p className="kicker">Error 404 · Signal lost</p>
+          <h1 className="display-xl mt-6">
+            Past the <span className="holo">event horizon</span>
+          </h1>
+          <p className="lede mt-8 max-w-xl">This page fell into the void: the link is broken or the page has moved. Nothing escapes from here, except you.</p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link href="/" className="btn btn--solid">
+              ← Escape to Origin
+            </Link>
+          </div>
+          <nav aria-label="Stations" className="mt-10 flex flex-wrap gap-2">
+            {WAYS.slice(1).map((w) => (
+              <Link key={w.href} href={w.href} className="chip">
+                {w.label}
+              </Link>
+            ))}
+          </nav>
         </div>
-        <div>
-          <h1 className="section-title">This page went beyond infinity</h1>
-          <p className="body-copy text-gray-400 mt-3">The page you&apos;re looking for doesn&apos;t exist or has moved.</p>
-        </div>
-        <NotFoundRiddle />
-        <div className="flex flex-wrap gap-4 justify-center">
-          <Magnetic>
-            <TransitionLink href="/" className="btn-neon btn-neon--solid tone-cyan cursor-target">Take me home</TransitionLink>
-          </Magnetic>
-          <Magnetic>
-            <TransitionLink href="/events" className="btn-neon tone-purple cursor-target">Browse events</TransitionLink>
-          </Magnetic>
-        </div>
-      </div>
-    </div>
+      </section>
+    </>
   );
 }

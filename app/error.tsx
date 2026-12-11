@@ -8,17 +8,21 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
   }, [error]);
 
   return (
-    <div className="page-shell flex items-center">
-      <div className="container-site section-y flex flex-col items-center text-center gap-6">
-        <span className="eyebrow tone-purple">Something broke</span>
-        <h1 className="section-title">We hit a division by zero</h1>
-        <p className="body-copy text-gray-400 max-w-xl">An unexpected error occurred while loading this page. Please try again.</p>
-        <div className="flex flex-wrap gap-4 justify-center">
-          <button type="button" onClick={reset} className="btn-neon btn-neon--solid tone-cyan cursor-target">Try again</button>
-          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-          <a href="/" className="btn-neon tone-purple cursor-target">Go home</a>
-        </div>
+    <section className="stage wrap flex flex-col justify-center pt-[var(--hud-h)]">
+      <p className="kicker">System fault</p>
+      <h1 className="display-l mt-6">
+        We hit a <span className="holo">division by zero</span>
+      </h1>
+      <p className="lede mt-6 max-w-xl">Something went wrong while loading this page. Try again, or head back to Origin.</p>
+      <div className="mt-10 flex flex-wrap gap-3">
+        <button type="button" onClick={reset} className="btn btn--solid">
+          Try again
+        </button>
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a href="/" className="btn btn--violet">
+          Go to Origin
+        </a>
       </div>
-    </div>
+    </section>
   );
 }
