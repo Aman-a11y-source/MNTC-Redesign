@@ -1,5 +1,7 @@
 "use client";
 
+import Logo from "./Logo";
+
 /**
  * PageTransition — Cinematic Centered "I" Reveal (v8)
  *
@@ -119,6 +121,9 @@ export default function PageTransition() {
           text-align: center;
           white-space: nowrap;
           overflow: hidden;
+          display: flex;
+          align-items: center;
+          justify-content: center;
           width: 0;
           opacity: 0;
           animation: text-reveal-anim 0.95s cubic-bezier(0.76, 0, 0.24, 1) forwards;
@@ -182,7 +187,7 @@ export default function PageTransition() {
         {isClosed && (
           <div className="pt-logo-inner">
             <span className="pt-bar pt-bar-left">I</span>
-            <span className="pt-text">MNTC</span>
+            <span className="pt-text"><Logo width={160} height={53} /></span>
             <span className="pt-bar pt-bar-right">I</span>
           </div>
         )}

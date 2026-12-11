@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useRef, useState } from 'react';
-import { LOGO_PATH, LOGO_VIEWBOX } from './logoPath';
+import Logo from './Logo';
 import { gsap } from 'gsap';
 import { usePathname } from 'next/navigation';
 import TransitionLink from './TransitionLink';
@@ -334,16 +334,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
       <header className="staggered-menu-header" aria-label="Main navigation header">
         <div className="sm-logo" aria-label="Logo" style={{ pointerEvents: 'auto' }}>
           <TransitionLink href="/" onBeforeNavigate={closeMenu} className="cursor-target" aria-label="MNTC home" style={{ display: 'inline-flex', alignItems: 'center' }}>
-            <svg 
-              width="120" 
-              height="36" 
-              viewBox={LOGO_VIEWBOX} 
-              fill="#00FFDF" 
-              xmlns="http://www.w3.org/2000/svg"
-              className="drop-shadow-[0_0_8px_rgba(0,255,223,0.4)]"
-            >
-              <path d={LOGO_PATH} />
-            </svg>
+            <Logo width={120} height={36} draw />
           </TransitionLink>
         </div>
         <button

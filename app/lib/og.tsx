@@ -54,8 +54,16 @@ export async function renderOg({ eyebrow, title, subtitle, image, tone = "cyan" 
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", flex: 1, justifyContent: "space-between" }}>
-          <svg width="180" height="59" viewBox={LOGO_VIEWBOX} fill={CYAN}>
-            <path d={LOGO_PATH} />
+          <svg width="180" height="59" viewBox={LOGO_VIEWBOX}>
+            <defs>
+              <linearGradient id="mntc-og" x1="0" y1="0" x2="413" y2="136" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stopColor={CYAN} />
+                <stop offset="0.45" stopColor="#9FFFF3" />
+                <stop offset="0.72" stopColor="#a78bfa" />
+                <stop offset="1" stopColor={PURPLE} />
+              </linearGradient>
+            </defs>
+            <path d={LOGO_PATH} fill="url(#mntc-og)" />
           </svg>
 
           <div style={{ display: "flex", flexDirection: "column" }}>

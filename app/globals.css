@@ -389,3 +389,36 @@ body.menu-open {
 @media (prefers-reduced-motion: reduce) {
   .anv-orbit { animation: none; }
 }
+
+/* ───────── MNTC logo (app/components/Logo.tsx) ───────── */
+.mntc-logo {
+  overflow: visible;
+  filter: drop-shadow(0 0 6px rgba(0, 255, 223, 0.35)) drop-shadow(0 0 14px rgba(124, 58, 237, 0.25));
+  transition: filter 0.35s ease, transform 0.35s ease;
+}
+a:hover > .mntc-logo,
+a:focus-visible > .mntc-logo {
+  filter: drop-shadow(0 0 8px rgba(0, 255, 223, 0.6)) drop-shadow(0 0 22px rgba(124, 58, 237, 0.5));
+  transform: scale(1.04);
+}
+.mntc-logo__sheen { mix-blend-mode: overlay; }
+
+/* Draw-in: the outline traces the letters, then the gradient fill fades in. */
+.mntc-logo--draw .mntc-logo__line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: mntc-logo-line 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards, mntc-logo-line-out 0.6s ease 1.6s forwards;
+}
+.mntc-logo--draw .mntc-logo__fill {
+  opacity: 0;
+  animation: mntc-logo-fill 0.7s ease 1.1s forwards;
+}
+@keyframes mntc-logo-line { to { stroke-dashoffset: 0; } }
+@keyframes mntc-logo-line-out { to { opacity: 0; } }
+@keyframes mntc-logo-fill { to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mntc-logo__sheen { display: none; }
+  .mntc-logo--draw .mntc-logo__line { display: none; }
+  .mntc-logo--draw .mntc-logo__fill { opacity: 1; animation: none; }
+}
