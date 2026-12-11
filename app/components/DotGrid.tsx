@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
+import { FINE_POINTER, REDUCED_MOTION, useMediaQuery } from "../hooks/useMediaQuery";
 
 interface DotGridProps {
   dotSize?: number;
@@ -11,119 +12,146 @@ interface DotGridProps {
   className?: string;
 }
 
+/**
+ * Cursor-reactive dot field. Dots near the pointer brighten to the accent colour and
+ * drift away slightly. Redraws only while something is changing, pauses off-screen,
+ * and is disabled on touch devices / small screens / reduced motion.
+ */
 export const DotGrid: React.FC<DotGridProps> = ({
   dotSize = 1.5,
   gap = 32,
   dotColor = "rgba(255, 255, 255, 0.12)",
   hoverColor = "#00FFDF",
-  hoverRadius = 120,
-  className = ""
+  hoverRadius = 140,
+  className = "",
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const mouseRef = useRef({ x: -1000, y: -1000 });
-  const [isMobile, setIsMobile] = useState(true);
+  const finePointer = useMediaQuery(FINE_POINTER);
+  const reduced = useMediaQuery(REDUCED_MOTION);
+  const wide = useMediaQuery("(min-width: 1024px)");
+  const enabled = finePointer && wide && !reduced;
 
   useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 1024);
-    };
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
-
-  useEffect(() => {
-    if (isMobile) return;
-
+    if (!enabled) return;
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const mouse = { x: -9999, y: -9999 };
+    const eased = { x: -9999, y: -9999, strength: 0 };
+    let targetStrength = 0;
+    let raf = 0;
+    let visible = true;
+    let w = 0;
+    let h = 0;
 
-    let animationFrameId: number;
-
-    const resizeCanvas = () => {
-      canvas.width = canvas.parentElement?.clientWidth || window.innerWidth;
-      canvas.height = canvas.parentElement?.clientHeight || window.innerHeight;
+    const resize = () => {
+      const parent = canvas.parentElement;
+      w = parent?.clientWidth ?? window.innerWidth;
+      h = parent?.clientHeight ?? window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      schedule();
     };
-
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
-
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!canvas) return;
-      const rect = canvas.getBoundingClientRect();
-      mouseRef.current = { 
-        x: e.clientX - rect.left, 
-        y: e.clientY - rect.top 
-      };
-    };
-
-    const handleMouseLeave = () => {
-      mouseRef.current = { x: -1000, y: -1000 };
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    document.addEventListener("mouseleave", handleMouseLeave);
 
     const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      raf = 0;
+      // Ease the hover point + intensity for a soft, trailing feel.
+      if (eased.x < -9000) {
+        eased.x = mouse.x;
+        eased.y = mouse.y;
+      }
+      eased.x += (mouse.x - eased.x) * 0.18;
+      eased.y += (mouse.y - eased.y) * 0.18;
+      eased.strength += (targetStrength - eased.strength) * 0.12;
 
-      const cols = Math.ceil(canvas.width / gap) + 1;
-      const rows = Math.ceil(canvas.height / gap) + 1;
+      ctx.clearRect(0, 0, w, h);
+      const cols = Math.ceil(w / gap) + 1;
+      const rows = Math.ceil(h / gap) + 1;
 
-      const mouseX = mouseRef.current.x;
-      const mouseY = mouseRef.current.y;
-
+      ctx.fillStyle = dotColor;
+      ctx.beginPath();
+      const hot: [number, number, number, number][] = [];
       for (let i = 0; i < cols; i++) {
         for (let j = 0; j < rows; j++) {
           const x = i * gap;
           const y = j * gap;
-
-          const dx = mouseX - x;
-          const dy = mouseY - y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          let currentSize = dotSize;
-          let currentColor = dotColor;
-          let offsetX = 0;
-          let offsetY = 0;
-
-          if (dist < hoverRadius) {
-            const factor = (hoverRadius - dist) / hoverRadius;
-            offsetX = -dx * 0.12 * factor;
-            offsetY = -dy * 0.12 * factor;
-            currentSize = dotSize + 2 * factor;
-            currentColor = hoverColor;
+          const dx = eased.x - x;
+          const dy = eased.y - y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < hoverRadius && eased.strength > 0.01) {
+            const f = ((hoverRadius - dist) / hoverRadius) * eased.strength;
+            hot.push([x - dx * 0.12 * f, y - dy * 0.12 * f, dotSize + 2 * f, f]);
+          } else {
+            ctx.moveTo(x + dotSize, y);
+            ctx.arc(x, y, dotSize, 0, Math.PI * 2);
           }
-
-          ctx.beginPath();
-          ctx.arc(x + offsetX, y + offsetY, currentSize, 0, Math.PI * 2);
-          ctx.fillStyle = currentColor;
-          ctx.fill();
         }
       }
+      ctx.fill();
 
-      animationFrameId = requestAnimationFrame(draw);
+      ctx.fillStyle = hoverColor;
+      for (const [x, y, r, f] of hot) {
+        ctx.globalAlpha = 0.35 + 0.65 * f;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      const settling =
+        Math.abs(mouse.x - eased.x) > 0.5 ||
+        Math.abs(mouse.y - eased.y) > 0.5 ||
+        Math.abs(targetStrength - eased.strength) > 0.01;
+      if (settling) schedule();
     };
 
-    draw();
+    function schedule() {
+      if (!raf && visible) raf = requestAnimationFrame(draw);
+    }
+
+    const onMove = (e: PointerEvent) => {
+      const r = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left;
+      mouse.y = e.clientY - r.top;
+      targetStrength = mouse.y >= 0 && mouse.y <= r.height ? 1 : 0;
+      schedule();
+    };
+    const onLeave = () => {
+      targetStrength = 0;
+      schedule();
+    };
+
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) schedule();
+    });
+    io.observe(canvas);
+
+    const ro = new ResizeObserver(resize);
+    if (canvas.parentElement) ro.observe(canvas.parentElement);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerleave", onLeave);
+    resize();
 
     return () => {
-      window.removeEventListener("resize", resizeCanvas);
-      window.removeEventListener("mousemove", handleMouseMove);
-      document.removeEventListener("mouseleave", handleMouseLeave);
-      cancelAnimationFrame(animationFrameId);
+      io.disconnect();
+      ro.disconnect();
+      window.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerleave", onLeave);
+      cancelAnimationFrame(raf);
     };
-  }, [dotSize, gap, dotColor, hoverColor, hoverRadius, isMobile]);
+  }, [enabled, dotSize, gap, dotColor, hoverColor, hoverRadius]);
 
-  if (isMobile) return null;
+  if (!enabled) return null;
 
   return (
     <canvas
       ref={canvasRef}
-      className={`absolute inset-0 w-full h-full pointer-events-none z-0 ${className}`}
+      aria-hidden="true"
+      className={`absolute inset-0 w-full h-full pointer-events-none ${className}`}
       style={{ mixBlendMode: "screen" }}
     />
   );

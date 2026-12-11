@@ -2,40 +2,29 @@
   "name": "mntc-new-website",
   "version": "0.1.0",
   "private": true,
-  "description": "This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).",
-  "homepage": "https://github.com/SaraswatSahoo/mntc-new#readme",
-  "bugs": {
-    "url": "https://github.com/SaraswatSahoo/mntc-new/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/SaraswatSahoo/mntc-new.git"
-  },
-  "license": "ISC",
-  "author": "",
+  "description": "Official website of Maths N Tech Club (MNTC), NIT Durgapur.",
   "type": "module",
-  "main": "index.js",
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "anveshan:pages": "node scripts/pdf-to-pages.mjs",
+    "images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "@use-gesture/react": "^10.3.1",
-    "framer-motion": "^12.42.2",
     "gsap": "^3.15.0",
-    "lenis": "^1.3.25",
     "next": "^16.2.10",
-    "postprocessing": "^6.39.2",
+    "page-flip": "^2.0.7",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "three": "^0.185.1"
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
+    "@types/node": "^22.20.8",
     "@types/react": "^19.1.12",
     "@types/react-dom": "^19.1.9",
     "eslint": "^9",
